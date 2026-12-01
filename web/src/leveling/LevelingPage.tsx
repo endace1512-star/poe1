@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { api, type AreaEvent, type LevelEvent, type LevelingState } from "../api";
+import { api, type AreaEvent, type LevelEvent, type LevelingDataStatus, type LevelingState } from "../api";
 import { useServerEvent } from "../events";
 import { useToast } from "../components/Toast";
-import { Data, type RouteData } from "./engine";
-import { BANDITS, CLASSES, buildRoute, defaultBuild, nextEdgeFor } from "./route";
+import { Data, loadLevelingData, type LoadedLevelingData, type RouteData } from "./engine";
+import { BANDITS, buildRoute, classes, defaultBuild, nextEdgeFor } from "./route";
+import { formatTime } from "../format";
 import { importPob, type GemGroup } from "./pob";
 import { AreaName, FragmentView, GemStepView } from "./Fragment";
 import { LayoutViewer } from "./LayoutViewer";
@@ -42,7 +43,30 @@ function usePersisted() {
   return [state, setState] as const;
 }
 
+/** Loads the leveling data (bundled or updated), then shows the guide. */
 export function LevelingPage() {
+  const [data, setData] = useState<LoadedLevelingData | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const reload = useCallback(() => {
+    setError(null);
+    loadLevelingData()
+      .then(setData)
+      .catch((e: Error) => setError(e.message));
+  }, []);
+
+  useEffect(reload, [reload]);
+
+  return (
+    <div className="stack">
+      {error && <div className="notice error">Không tải được dữ liệu leveling: {error}</div>}
+      {data ? <LevelingGuide key={data.cacheKey} data={data} /> : !error && <div className="card muted">Đang tải dữ liệu leveling…</div>}
+      <DataUpdateCard onUpdated={reload} />
+    </div>
+  );
+}
+
+function LevelingGuide({ data }: { data: LoadedLevelingData }) {
   const [saved, setSaved] = usePersisted();
   const [log, setLog] = useState<LevelingState | null>(null);
   const [liveArea, setLiveArea] = useState<AreaEvent | null>(null);
@@ -52,10 +76,15 @@ export function LevelingPage() {
   const routeBox = useRef<HTMLDivElement>(null);
   const toast = useToast();
 
-  const route = useMemo(
-    () => buildRoute(saved.build, saved.requiredGems, saved.gemsOnly),
-    [saved.build, saved.requiredGems, saved.gemsOnly],
-  );
+  const built = useMemo(() => {
+    try {
+      return { route: buildRoute(data.routes, saved.build, saved.requiredGems, saved.gemsOnly), error: null };
+    } catch (e) {
+      // A newer upstream route may use syntax this version of the app doesn't know yet.
+      return { route: { sections: [], edges: ["1_1_1"] }, error: (e as Error).message };
+    }
+  }, [data.routes, saved.build, saved.requiredGems, saved.gemsOnly]);
+  const route = built.route;
   const active = Math.min(saved.activeEdge, route.edges.length - 1);
 
   useEffect(() => {
@@ -135,7 +164,7 @@ export function LevelingPage() {
           <label className="row small" style={{ gap: 6 }}>
             Class
             <select value={saved.build.characterClass} onChange={(e) => setBuild({ characterClass: e.target.value })}>
-              {CLASSES.map((c) => (
+              {classes().map((c) => (
                 <option key={c}>{c}</option>
               ))}
             </select>
@@ -197,6 +226,11 @@ export function LevelingPage() {
             Làm lại
           </button>
         </div>
+        {built.error && (
+          <p className="notice error" style={{ margin: "8px 0 0" }}>
+            Không đọc được lộ trình ({built.error}). Bản dữ liệu mới có thể cần app mới hơn: bấm "Về dữ liệu gốc" ở cuối trang.
+          </p>
+        )}
         {!log?.watching && log?.error && (
           <p className="faint small" style={{ margin: "8px 0 0" }}>
             {log.error} Không có Client.txt vẫn dùng được: bấm vào một bước để đánh dấu đang ở đó.
@@ -277,7 +311,7 @@ export function LevelingPage() {
                 )}
               </div>
             )}
-            <LayoutViewer areaId={shownArea} />
+            <LayoutViewer areaId={shownArea} cacheKey={data.cacheKey} />
             {area && area.connection_ids.length > 0 && (
               <div className="small muted" style={{ marginTop: 10 }}>
                 Nối với:{" "}
@@ -335,6 +369,84 @@ function PobDialog({ onClose, onImport }: { onClose: () => void; onImport: (code
           </button>
         </div>
       </div>
+    </div>
+  );
+}
+
+const shortDate = (iso: string | null | undefined) => (iso ? formatTime(iso, false).split(" ")[1] : "–");
+
+function DataUpdateCard({ onUpdated }: { onUpdated: () => void }) {
+  const [status, setStatus] = useState<LevelingDataStatus | null>(null);
+  const [progress, setProgress] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const toast = useToast();
+
+  const refresh = useCallback(() => api.levelingDataStatus().then(setStatus).catch(() => {}), []);
+  useEffect(() => {
+    refresh();
+  }, [refresh]);
+  useServerEvent("leveling-update", useCallback((p: { text: string }) => setProgress(p.text), []));
+
+  const update = async () => {
+    setBusy(true);
+    setProgress("Đang kiểm tra bản mới…");
+    try {
+      const r = await api.updateLevelingData();
+      toast(r.message);
+      if (r.changed) onUpdated();
+    } catch (e) {
+      toast((e as Error).message, "error");
+    } finally {
+      setBusy(false);
+      setProgress(null);
+      refresh();
+    }
+  };
+
+  const reset = async () => {
+    if (!window.confirm("Bỏ dữ liệu đã cập nhật và dùng lại bản đi kèm app?")) return;
+    await api.resetLevelingData();
+    onUpdated();
+    refresh();
+  };
+
+  const cur = status?.current;
+  return (
+    <div className="card">
+      <div className="card-head">
+        <h2>Dữ liệu leveling</h2>
+        <span className="spacer" />
+        {status?.isUpdated && (
+          <button className="btn small ghost" onClick={reset} disabled={busy}>
+            Về dữ liệu gốc
+          </button>
+        )}
+        <button className="btn primary small" onClick={update} disabled={busy}>
+          {busy ? "Đang cập nhật…" : "Cập nhật dữ liệu leveling"}
+        </button>
+      </div>
+      {cur && (
+        <div className="small muted" style={{ display: "grid", gap: 4 }}>
+          <div>
+            Lộ trình, quest, gem: <b>exile-leveling</b> bản ngày {shortDate(cur.exileLeveling.date)}{" "}
+            <a href={`https://github.com/${cur.exileLeveling.repo}/commits`} target="_blank" rel="noreferrer">
+              ({cur.exileLeveling.commit.slice(0, 7)})
+            </a>
+          </div>
+          <div>
+            Ảnh layout khu vực: <b>Exile-UI</b> bản ngày {shortDate(cur.exileUi.date)}{" "}
+            <a href={`https://github.com/${cur.exileUi.repo}/commits`} target="_blank" rel="noreferrer">
+              ({cur.exileUi.commit.slice(0, 7)})
+            </a>
+          </div>
+          <div className="faint">
+            {status?.isUpdated ? `Đã cập nhật lúc ${formatTime(cur.updatedAt)}.` : "Đang dùng bản đi kèm app."} Mỗi league mới, bấm cập nhật để lấy
+            lộ trình và layout mới nhất từ hai dự án gốc (nếu họ đã cập nhật).
+          </div>
+        </div>
+      )}
+      {progress && <div className="small gold" style={{ marginTop: 8 }}>{progress}</div>}
+      {status?.lastError && !busy && <div className="small down" style={{ marginTop: 8 }}>Lần cập nhật trước lỗi: {status.lastError}</div>}
     </div>
   );
 }

@@ -12,7 +12,7 @@ Không phải đăng nhập tài khoản vào trang web của bên thứ ba: POE
 | **Item** | Mọi item gộp lại, lọc theo loại, tên, giá trị |
 | **Cảnh báo giá** | Món đang giữ đổi giá ≥ X% so với 1 giờ / 6 giờ / hôm qua / tuần trước, kèm thông báo desktop sau mỗi snapshot |
 | **Phiên farm** | Bắt đầu / kết thúc phiên, tính loot thu được, chaos/giờ, món đã dùng |
-| **Leveling** | Lộ trình Act 1–10 từng bước, **ảnh layout của từng khu vực**, tự chuyển bước khi bạn đổi khu vực (đọc `Client.txt`), nhập build Path of Building để biết gem nào lấy từ quest, gem nào mua ở NPC |
+| **Leveling** | Lộ trình Act 1–10 từng bước, **ảnh layout của từng khu vực**, tự chuyển bước khi bạn đổi khu vực (đọc `Client.txt`), nhập build Path of Building để biết gem nào lấy từ quest, gem nào mua ở NPC. Nút **Cập nhật dữ liệu leveling** tải lộ trình và layout mới nhất về khi sang league mới |
 | **So build** | Dán link pobb.in / pastebin / poe.ninja hoặc mã PoB: tool đoán bạn đang ở giai đoạn nào của build (theo cây passive và level), so từng món đồ, gem, jewel, cây passive với build; tick **Bỏ qua** cho món đã có đồ tương tự hoặc không mua/craft được |
 | Timeless, Flip, Regex, Patch game | Sắp có (xem *Kế hoạch*) |
 
@@ -40,8 +40,30 @@ gem (theo level/quality/corrupt), base item (theo ilvl và influence), cluster j
    - **League**, rồi bấm **Lưu cài đặt** và **Chụp snapshot**.
 4. Để dùng Leveling tự chuyển bước: để trống ô *Client.txt* (tự tìm ở thư mục cài mặc định) hoặc nhập đường dẫn `...\Path of Exile\logs\Client.txt`.
 
-Snapshot tự chạy mỗi 15 phút (đổi được). Dữ liệu và cài đặt lưu ở `%LOCALAPPDATA%\poe1\`
-(`settings.json`, `poe1.db`, cache giá). POESESSID được mã hoá bằng Windows DPAPI.
+Snapshot tự chạy mỗi 15 phút (đổi được). Dữ liệu và cài đặt lưu ở `%LOCALAPPDATA%\poe1\`:
+
+| File / thư mục | Nội dung |
+|---|---|
+| `settings.json` | Cài đặt; POESESSID được mã hoá bằng Windows DPAPI |
+| `poe1.db` | SQLite: snapshot, phiên farm, build đã nhập, món đã "bỏ qua" |
+| `prices\` | Cache giá poe.ninja |
+| `passive-tree.json` | Tên node cây passive (tải từ GGG, làm mới mỗi tuần) |
+| `web-override\` | Dữ liệu leveling đã cập nhật (xoá thư mục này = về bản đi kèm app) |
+
+## Cách app chạy
+
+`poe1.exe` là một **web server nhỏ chạy trên máy bạn**, chỉ nghe ở `127.0.0.1:8787` (máy khác trong mạng không vào được).
+Chrome chỉ là màn hình hiển thị. Mọi việc đụng tới máy hay internet đều do `poe1.exe` làm:
+
+```
+            máy của bạn                                          internet
+┌──────────────────────────────────────────────┐
+│ Chrome  ──HTTP──▶  poe1.exe (127.0.0.1:8787) │──▶ pathofexile.com   (stash, đồ, cây passive — POESESSID)
+│   ▲                 │   │                    │──▶ poe.ninja         (giá)
+│   └── sự kiện trực  │   ├─ đọc Client.txt    │──▶ GitHub            (dữ liệu leveling, cây passive)
+│       tiếp (SSE) ───┘   └─ ghi poe1.db       │──▶ pobb.in/pastebin  (link build)
+└──────────────────────────────────────────────┘
+```
 
 Tham số dòng lệnh: `--port 8787`, `--no-browser`, `--demo` (dữ liệu mẫu, không cần tài khoản).
 

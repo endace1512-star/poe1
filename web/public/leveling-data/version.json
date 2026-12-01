@@ -1,0 +1,25 @@
+{
+  "exileLeveling": {
+    "repo": "HeartofPhos/exile-leveling",
+    "commit": "d6951db0ca9463e42074e1e05e9ffde3d42d1604",
+    "date": "2026-11-12T12:08:24Z"
+  },
+  "exileUi": {
+    "repo": "Lailloken/Exile-UI",
+    "commit": "535086b120c7f6b8c669903a0660c1a1c341f1e6",
+    "date": "2026-11-18T10:41:21Z"
+  },
+  "updatedAt": null,
+  "routes": [
+    "act-1.txt",
+    "act-2.txt",
+    "act-3.txt",
+    "act-4.txt",
+    "act-5.txt",
+    "act-6.txt",
+    "act-7.txt",
+    "act-8.txt",
+    "act-9.txt",
+    "act-10.txt"
+  ]
+}

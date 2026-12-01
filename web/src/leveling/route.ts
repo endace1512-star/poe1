@@ -8,17 +8,8 @@ import {
   type RouteData,
 } from "./engine";
 
-const ROUTE_SOURCES = import.meta.glob("./data/routes/*.txt", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
-
-/** act-1.txt … act-10.txt in act order. */
-function routeSources(): string[] {
-  const actNumber = (path: string) => Number(/act-(\d+)/.exec(path)?.[1] ?? 0);
-  return Object.keys(ROUTE_SOURCES)
-    .sort((a, b) => actNumber(a) - actNumber(b))
-    .map((k) => ROUTE_SOURCES[k]);
-}
-
-export const CLASSES = Object.keys(Data.Characters);
+/** Character classes in the loaded data (call after loadLevelingData). */
+export const classes = () => Object.keys(Data.Characters);
 export const BANDITS: RouteData.BuildData["bandit"][] = ["None", "Oak", "Kraityn", "Alira"];
 
 export function defaultBuild(): RouteData.BuildData {
@@ -44,7 +35,7 @@ export interface BuiltRoute {
 }
 
 /** Parses the bundled route for a build and adds quest/vendor gem steps for the build's gems. */
-export function buildRoute(build: RouteData.BuildData, requiredGems: RouteData.RequiredGem[], gemsOnly = false): BuiltRoute {
+export function buildRoute(routeSources: string[], build: RouteData.BuildData, requiredGems: RouteData.RequiredGem[], gemsOnly = false): BuiltRoute {
   const state = initializeRouteState();
   if (build.leagueStart) state.preprocessorDefinitions.add("LEAGUE_START");
   if (build.library) state.preprocessorDefinitions.add("LIBRARY");
@@ -56,7 +47,7 @@ export function buildRoute(build: RouteData.BuildData, requiredGems: RouteData.R
   console.warn = () => {}; // the engine logs route lint warnings we don't need in the browser console
   let base: RouteData.Route;
   try {
-    base = parseRoute(getRouteFiles(routeSources()), state);
+    base = parseRoute(getRouteFiles(routeSources), state);
   } finally {
     console.warn = quiet;
   }

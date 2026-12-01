@@ -1,13 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 
-let indexPromise: Promise<string[]> | null = null;
-/** Names of the bundled layout images ("<areaId> <path>"), from Exile-UI's act-decoder. */
-function layoutIndex() {
-  indexPromise ??= fetch("/layouts/index.json").then((r) => r.json());
-  return indexPromise;
+const indexes = new Map<string, Promise<string[]>>();
+/** Names of the layout images ("<areaId> <path>"), from Exile-UI's act-decoder. */
+function layoutIndex(cacheKey: string) {
+  if (!indexes.has(cacheKey)) indexes.set(cacheKey, fetch(`/layouts/index.json?v=${cacheKey}`).then((r) => r.json()));
+  return indexes.get(cacheKey)!;
 }
-
-const url = (areaId: string, path: string) => `/layouts/${encodeURIComponent(`${areaId} ${path}`)}.jpg`;
 
 const label = (path: string) => {
   const last = path.split("_").pop()!;
@@ -21,14 +19,15 @@ const label = (path: string) => {
  * minimap; "1_1", "1_2", … show where to go once you know which variant you have, and so on.
  * Pick the picture that matches your minimap to drill down.
  */
-export function LayoutViewer({ areaId }: { areaId: string }) {
+export function LayoutViewer({ areaId, cacheKey }: { areaId: string; cacheKey: string }) {
+  const url = (area: string, path: string) => `/layouts/${encodeURIComponent(`${area} ${path}`)}.jpg?v=${cacheKey}`;
   const [all, setAll] = useState<string[] | null>(null);
   const [path, setPath] = useState<string | null>(null);
   const [legend, setLegend] = useState(false);
 
   useEffect(() => {
-    layoutIndex().then(setAll).catch(() => setAll([]));
-  }, []);
+    layoutIndex(cacheKey).then(setAll).catch(() => setAll([]));
+  }, [cacheKey]);
 
   useEffect(() => setPath(null), [areaId]);
 
@@ -74,7 +73,7 @@ export function LayoutViewer({ areaId }: { areaId: string }) {
     <div>
       <div className="layout-main">
         {legend || current === null ? (
-          <img src="/layouts/explanation.jpg" alt="Chú thích" />
+          <img src={`/layouts/explanation.jpg?v=${cacheKey}`} alt="Chú thích" />
         ) : (
           <img src={url(areaId, current)} alt={`Layout ${current}`} />
         )}

@@ -65,6 +65,23 @@ builder.Services.AddSingleton(sp => new BuildService(
     sp.GetRequiredService<Database>(), sp.GetRequiredService<IHttpClientFactory>().CreateClient("web"),
     sp.GetRequiredService<CharacterGearService>(), sp.GetRequiredService<PassiveTreeData>(), sp.GetRequiredService<DemoMode>()));
 
+builder.Services.AddSingleton(sp =>
+{
+    IFileProvider bundled;
+    if (Environment.GetEnvironmentVariable("POE1_WEB_DIR") is { Length: > 0 } webDir)
+        bundled = new PhysicalFileProvider(Path.GetFullPath(webDir));
+    else
+    {
+        // No manifest when the exe was built before `npm run build`: serve the "not built" message instead of crashing.
+        try { bundled = new ManifestEmbeddedFileProvider(typeof(Program).Assembly, "wwwroot"); }
+        catch (InvalidOperationException) { bundled = new NullFileProvider(); }
+    }
+    return new WebFiles(bundled, sp.GetRequiredService<AppPaths>());
+});
+builder.Services.AddSingleton(sp => new LevelingDataUpdater(
+    sp.GetRequiredService<IHttpClientFactory>().CreateClient("web"), sp.GetRequiredService<WebFiles>(),
+    sp.GetRequiredService<EventHub>(), sp.GetRequiredService<ILogger<LevelingDataUpdater>>()));
+
 builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase);
 
 var app = builder.Build();
@@ -74,23 +91,16 @@ if (demo) DemoSeeder.Seed(app.Services.GetRequiredService<SnapshotRepository>(),
 app.UseMiddleware<LocalOnlyMiddleware>();
 
 // Web UI: embedded into the exe at build time. POE1_WEB_DIR points at a folder instead (for development).
-IFileProvider webFiles;
-if (Environment.GetEnvironmentVariable("POE1_WEB_DIR") is { Length: > 0 } webDir)
-    webFiles = new PhysicalFileProvider(Path.GetFullPath(webDir));
-else
-{
-    // No manifest when the exe was built before `npm run build`: serve the "not built" message instead of crashing.
-    try { webFiles = new ManifestEmbeddedFileProvider(typeof(Program).Assembly, "wwwroot"); }
-    catch (InvalidOperationException) { webFiles = new NullFileProvider(); }
-}
-app.UseDefaultFiles(new DefaultFilesOptions { FileProvider = webFiles });
-app.UseStaticFiles(new StaticFileOptions { FileProvider = webFiles });
+// Downloaded leveling data (web-override/ in the data folder) is served in front of the bundled files.
+var webFiles = app.Services.GetRequiredService<WebFiles>();
+app.UseDefaultFiles(new DefaultFilesOptions { FileProvider = webFiles.Served });
+app.UseStaticFiles(new StaticFileOptions { FileProvider = webFiles.Served });
 
 app.MapApi();
 app.MapFallback(async ctx =>
 {
     if (ctx.Request.Path.StartsWithSegments("/api")) { ctx.Response.StatusCode = 404; return; }
-    var index = webFiles.GetFileInfo("index.html");
+    var index = webFiles.Bundled.GetFileInfo("index.html");
     if (!index.Exists)
     {
         ctx.Response.ContentType = "text/plain; charset=utf-8";

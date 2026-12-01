@@ -1,4 +1,4 @@
-export { Data } from "./data.js";
+export { Data, loadLevelingData, type LevelingDataVersion, type LoadedLevelingData } from "./data.js";
 export type { Fragments, GameData, RouteData } from "./types.js";
 export {
   type RouteState,

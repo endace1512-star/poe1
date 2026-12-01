@@ -182,6 +182,9 @@ public static class Endpoints
 
         // ---- Leveling ----
         api.MapGet("/leveling/state", (ClientLogWatcher w) => w.State);
+        api.MapGet("/leveling/data", (LevelingDataUpdater u) => u.Status());
+        api.MapPost("/leveling/data/update", (LevelingDataUpdater u, CancellationToken ct) => Guard(async () => await u.UpdateAsync(ct)));
+        api.MapPost("/leveling/data/reset", (LevelingDataUpdater u) => { u.Reset(); return Results.NoContent(); });
         // Lets the UI (and tests) move the guide without the game running.
         api.MapPost("/leveling/simulate", (SimulateAreaRequest req, EventHub hub) =>
         {

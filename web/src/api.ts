@@ -251,6 +251,19 @@ export interface BuildReport {
   tree: { allocated: number; target: number; matched: number; missingNotables: string[]; missingOther: number; extraNotables: string[]; extraOther: number; url: string | null };
 }
 
+export interface LevelingSourceVersion {
+  repo: string;
+  commit: string;
+  date: string;
+}
+
+export interface LevelingDataStatus {
+  current: { exileLeveling: LevelingSourceVersion; exileUi: LevelingSourceVersion; updatedAt: string | null };
+  isUpdated: boolean;
+  running: boolean;
+  lastError: string | null;
+}
+
 export class ApiError extends Error {}
 
 async function request<T>(method: string, url: string, body?: unknown): Promise<T> {
@@ -307,6 +320,9 @@ export const api = {
   buildReport: (id: number, p: { character?: string; spec?: number; itemSet?: number; skillSet?: number; refresh?: boolean }) =>
     request<BuildReport>("GET", `/api/builds/${id}/report${qs({ ...p, refresh: p.refresh ? "true" : undefined })}`),
 
+  levelingDataStatus: () => request<LevelingDataStatus>("GET", "/api/leveling/data"),
+  updateLevelingData: () => request<{ changed: boolean; message: string }>("POST", "/api/leveling/data/update"),
+  resetLevelingData: () => request<void>("POST", "/api/leveling/data/reset"),
   levelingState: () => request<LevelingState>("GET", "/api/leveling/state"),
   simulateArea: (areaId: string, level?: number) => request<void>("POST", "/api/leveling/simulate", { areaId, level }),
 };
