@@ -1,7 +1,9 @@
 using System.Collections.Concurrent;
 using Dapper;
+using System.Text.Json;
 using Poe1.Infrastructure;
 using Poe1.Poe;
+using Poe1.Searches;
 
 namespace Poe1.Builds;
 
@@ -22,10 +24,12 @@ public sealed class BuildService
     private readonly CharacterGearService _gear;
     private readonly PassiveTreeData _tree;
     private readonly bool _demo;
+    private readonly WebFiles _files;
     private readonly ConcurrentDictionary<long, PobBuild> _parsed = new();
 
-    public BuildService(Database db, HttpClient http, CharacterGearService gear, PassiveTreeData tree, DemoMode demo)
+    public BuildService(Database db, HttpClient http, CharacterGearService gear, PassiveTreeData tree, DemoMode demo, WebFiles files)
     {
+        _files = files;
         _db = db;
         _http = http;
         _gear = gear;
@@ -139,7 +143,69 @@ public sealed class BuildService
 
         var gear = _demo ? DemoGear.From(build) : await _gear.GetAsync(character, refresh, ct);
         var tree = await _tree.GetAsync(ct);
-        return BuildComparer.Compare(build, gear, tree, spec, itemSet, skillSet, Ignores(id));
+        var report = BuildComparer.Compare(build, gear, tree, spec, itemSet, skillSet, Ignores(id));
+        var missing = report.Gems.Where(g => g.Ignored is null).SelectMany(g => g.Gems)
+            .Where(g => g.State == "missing").Select(g => g.Name).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        return report with { MissingGems = missing, MissingGemsRegex = GemSearch(missing, GemNames()) };
+    }
+
+    private static string GemKey(string name) => name.EndsWith(" Support", StringComparison.OrdinalIgnoreCase) ? name[..^8] : name;
+
+    /// <summary>Names of the gems NPCs sell (from the leveling data): the vendor search must not match any other one.</summary>
+    private List<string> GemNames()
+    {
+        var gems = _files.Served.GetFileInfo("leveling-data/json/gems.json");
+        var quests = _files.Served.GetFileInfo("leveling-data/json/quests.json");
+        if (!gems.Exists || !quests.Exists) return new();
+        using var g = gems.CreateReadStream();
+        using var q = quests.CreateReadStream();
+        using var gemsDoc = JsonDocument.Parse(g);
+        using var questsDoc = JsonDocument.Parse(q);
+        return VendorGemNames(gemsDoc.RootElement, questsDoc.RootElement);
+    }
+
+    /// <summary>
+    /// Gems offered by any quest vendor, named as the vendor shows them ("Spell Echo Support").
+    /// Awakened, Vaal and transfigured gems are never sold, so they don't count.
+    /// </summary>
+    internal static List<string> VendorGemNames(JsonElement gems, JsonElement quests)
+    {
+        var ids = new HashSet<string>();
+        foreach (var quest in quests.EnumerateObject())
+        {
+            if (!quest.Value.TryGetProperty("reward_offers", out var offers)) continue;
+            foreach (var offer in offers.EnumerateObject())
+                if (offer.Value.TryGetProperty("vendor", out var vendor))
+                    foreach (var gem in vendor.EnumerateObject()) ids.Add(gem.Name);
+        }
+        return ids.Select(id => gems.TryGetProperty(id, out var gem) && gem.TryGetProperty("name", out var n) ? n.GetString() : null)
+            .Where(n => !string.IsNullOrEmpty(n)).Select(n => n!).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+    }
+
+    /// <summary>
+    /// Search strings for the gem vendor that highlight the missing gems: short pieces of each name that no other
+    /// gem name contains, split into several strings when one would pass the game's 250-character limit.
+    /// </summary>
+    internal static List<string> GemSearch(IReadOnlyList<string> missing, IReadOnlyList<string> allGems)
+    {
+        if (missing.Count == 0) return new();
+        // PoB names supports without " Support"; the vendor shows it, so other gems are checked with it.
+        var wanted = missing.Select(GemKey).ToList();
+        var others = allGems.Where(g => !wanted.Contains(GemKey(g), StringComparer.OrdinalIgnoreCase)).ToList();
+        var tokens = SearchRegex.Tokens(wanted, others, minLength: 4).Tokens;
+        var result = new List<string>();
+        var current = new List<string>();
+        foreach (var t in tokens)
+        {
+            if (current.Count > 0 && SearchRegex.Quote(current.Append(t)).Length > SearchRegex.MaxLength)
+            {
+                result.Add(SearchRegex.Quote(current));
+                current = new();
+            }
+            current.Add(t);
+        }
+        if (current.Count > 0) result.Add(SearchRegex.Quote(current));
+        return result;
     }
 }
 

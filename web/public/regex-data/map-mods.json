@@ -1,0 +1,1076 @@
+[
+ {
+  "key": "map_player_base_aura_skills_affecting_allies_also_affect_enemies",
+  "text": "Auras from Player Skills which affect Allies also affect Enemies",
+  "sample": "Auras from Player Skills which affect Allies also affect Enemies",
+  "category": "Players"
+ },
+ {
+  "key": "map_can_only_damage_enemies_in_X_radius",
+  "text": "Monsters can only be Damaged while within # metres of a Player Players' modifiers to Light Radius also apply to this range",
+  "sample": "Monsters can only be Damaged while within 20 metres of a Player Players' modifiers to Light Radius also apply to this range",
+  "category": "Players"
+ },
+ {
+  "key": "map_uber_map_player_damage_cycle",
+  "text": "Players and their Minions deal no damage for 3 out of every 10 seconds",
+  "sample": "Players and their Minions deal no damage for 3 out of every 10 seconds",
+  "category": "Players"
+ },
+ {
+  "key": "map_uber_sawblades_ambush",
+  "text": "Players are assaulted by Bloodstained Sawblades",
+  "sample": "Players are assaulted by Bloodstained Sawblades",
+  "category": "Players"
+ },
+ {
+  "key": "map_player_has_level_X_elemental_weakness",
+  "text": "Players are Cursed with Elemental Weakness",
+  "sample": "Players are Cursed with Elemental Weakness",
+  "category": "Players"
+ },
+ {
+  "key": "map_player_has_level_X_enfeeble",
+  "text": "Players are Cursed with Enfeeble",
+  "sample": "Players are Cursed with Enfeeble",
+  "category": "Players"
+ },
+ {
+  "key": "map_player_has_level_X_temporal_chains",
+  "text": "Players are Cursed with Temporal Chains",
+  "sample": "Players are Cursed with Temporal Chains",
+  "category": "Players"
+ },
+ {
+  "key": "map_player_has_level_X_vulnerability",
+  "text": "Players are Cursed with Vulnerability",
+  "sample": "Players are Cursed with Vulnerability",
+  "category": "Players"
+ },
+ {
+  "key": "map_player_death_mark_on_rare_unique_kill_ms",
+  "text": "Players are Marked for Death for # seconds after killing a Rare or Unique monster",
+  "sample": "Players are Marked for Death for 10 seconds after killing a Rare or Unique monster",
+  "category": "Players"
+ },
+ {
+  "key": "map_player_cannot_block_attacks",
+  "text": "Players cannot Block Attack Damage",
+  "sample": "Players cannot Block Attack Damage",
+  "category": "Players"
+ },
+ {
+  "key": "map_player_cannot_block_spells",
+  "text": "Players cannot Block Spell Damage",
+  "sample": "Players cannot Block Spell Damage",
+  "category": "Players"
+ },
+ {
+  "key": "map_cannot_evade",
+  "text": "Players cannot Evade",
+  "sample": "Players cannot Evade",
+  "category": "Players"
+ },
+ {
+  "key": "map_players_cannot_gain_flask_charges",
+  "text": "Players cannot gain Flask Charges",
+  "sample": "Players cannot gain Flask Charges",
+  "category": "Players"
+ },
+ {
+  "key": "map_player_cannot_expose",
+  "text": "Players cannot inflict Exposure",
+  "sample": "Players cannot inflict Exposure",
+  "category": "Players"
+ },
+ {
+  "key": "map_players_no_regeneration_including_es",
+  "text": "Players cannot Regenerate Life, Mana or Energy Shield",
+  "sample": "Players cannot Regenerate Life, Mana or Energy Shield",
+  "category": "Players"
+ },
+ {
+  "key": "map_player_cannot_suppress_spell_damage",
+  "text": "Players cannot Suppress Spell Damage",
+  "sample": "Players cannot Suppress Spell Damage",
+  "category": "Players"
+ },
+ {
+  "key": "map_player_charges_gained_+%",
+  "text": "Players gain #% increased Flask Charges",
+  "sample": "Players gain 50% reduced Flask Charges",
+  "category": "Players"
+ },
+ {
+  "key": "map_player_create_enemy_meteor_daemon_on_flask_use_%_chance",
+  "text": "Players have #% chance to be targeted by a Meteor when they use a Flask",
+  "sample": "Players are targeted by a Meteor when they use a Flask",
+  "category": "Players"
+ },
+ {
+  "key": "map_players_block_chance_+%",
+  "text": "Players have #% increased Chance to Block",
+  "sample": "Players have 40% reduced Chance to Block",
+  "category": "Players"
+ },
+ {
+  "key": "map_player_non_curse_aura_effect_+%",
+  "text": "Players have #% increased effect of Non-Curse Auras from Skills",
+  "sample": "Players have 80% reduced effect of Non-Curse Auras from Skills",
+  "category": "Players"
+ },
+ {
+  "key": "map_player_maximum_leech_rate_+%",
+  "text": "Players have #% increased Maximum total Life, Mana and Energy Shield Recovery per second from Leech",
+  "sample": "Players have 60% reduced Maximum total Life, Mana and Energy Shield Recovery per second from Leech",
+  "category": "Players"
+ },
+ {
+  "key": "map_player_accuracy_rating_+%_final",
+  "text": "Players have #% more Accuracy Rating",
+  "sample": "Players have 25% less Accuracy Rating",
+  "category": "Players"
+ },
+ {
+  "key": "map_players_skill_area_of_effect_+%_final",
+  "text": "Players have #% more Area of Effect",
+  "sample": "Players have 30% less Area of Effect",
+  "category": "Players"
+ },
+ {
+  "key": "map_players_armour_+%_final",
+  "text": "Players have #% more Armour",
+  "sample": "Players have 30% less Armour",
+  "category": "Players"
+ },
+ {
+  "key": "map_player_cooldown_speed_+%_final",
+  "text": "Players have #% more Cooldown Recovery Rate",
+  "sample": "Players have 40% less Cooldown Recovery Rate",
+  "category": "Players"
+ },
+ {
+  "key": "map_player_global_defences_+%",
+  "text": "Players have #% more Defences",
+  "sample": "Players have 30% less Defences",
+  "category": "Players"
+ },
+ {
+  "key": "map_player_flask_effect_+%_final",
+  "text": "Players have #% more effect of Flasks applied to them",
+  "sample": "Players have 40% less effect of Flasks applied to them",
+  "category": "Players"
+ },
+ {
+  "key": "map_player_life_and_es_recovery_speed_+%_final",
+  "text": "Players have #% more Recovery Rate of Life and Energy Shield",
+  "sample": "Players have 75% less Recovery Rate of Life and Energy Shield",
+  "category": "Players"
+ },
+ {
+  "key": "map_additional_player_maximum_resistances_%",
+  "text": "Players have #% to all maximum Resistances",
+  "sample": "Players have -20% to all maximum Resistances",
+  "category": "Players"
+ },
+ {
+  "key": "map_endgame_fog_depth",
+  "text": "Players in Area are #% Delirious",
+  "sample": "Players in Area are 100% Delirious",
+  "category": "Players"
+ },
+ {
+  "key": "map_damage_taken_+%_per_nearby_ally",
+  "text": "Players in Area take #% increased Damage per Ally within 6 metres",
+  "sample": "Players in Area take 20% increased Damage per Ally within 6 metres",
+  "category": "Players"
+ },
+ {
+  "key": "map_players_spell_damage_%_suppressed",
+  "text": "Players Prevent {0:+d}% of Suppressed Spell Damage",
+  "sample": "Players have -20% to amount of Suppressed Spell Damage Prevented",
+  "category": "Players"
+ },
+ {
+  "key": "map_melee_physical_damage_taken_%_to_deal_to_attacker",
+  "text": "Players reflect #% of Melee Physical Damage taken",
+  "sample": "Players reflect 1000% of Melee Physical Damage taken",
+  "category": "Players"
+ },
+ {
+  "key": "map_rare_monster_fracture_on_death_chance_%",
+  "text": "#% chance for Rare Monsters to Fracture on death",
+  "sample": "25% chance for Rare Monsters to Fracture on death",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_attack_speed_+%",
+  "text": "#% increased Monster Attack Speed",
+  "sample": "45% increased Monster Attack Speed",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_cast_speed_+%",
+  "text": "#% increased Monster Cast Speed",
+  "sample": "45% increased Monster Cast Speed",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_damage_+%",
+  "text": "#% increased Monster Damage",
+  "sample": "45% increased Monster Damage",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_movement_speed_+%",
+  "text": "#% increased Monster Movement Speed",
+  "sample": "35% increased Monster Movement Speed",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_curse_effect_on_self_+%_final",
+  "text": "#% more effect of Curses on Monsters",
+  "sample": "60% less effect of Curses on Monsters",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_life_+%",
+  "text": "#% more Monster Life",
+  "sample": "100% more Monster Life",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_%_physical_damage_to_convert_to_cold",
+  "text": "#% of Monster Damage is Converted to Cold",
+  "sample": "0% of Monster Damage is Converted to Cold",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_%_physical_damage_to_convert_to_fire",
+  "text": "#% of Monster Damage is Converted to Fire",
+  "sample": "0% of Monster Damage is Converted to Fire",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_%_physical_damage_to_convert_to_lightning",
+  "text": "#% of Monster Damage is Converted to Lightning",
+  "sample": "0% of Monster Damage is Converted to Lightning",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_additional_chaos_resistance",
+  "text": "+#% Monster Chaos Resistance",
+  "sample": "+35% Monster Chaos Resistance",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_additional_cold_resistance",
+  "text": "+#% Monster Cold Resistance",
+  "sample": "+30% Monster Cold Resistance",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_additional_elemental_resistance",
+  "text": "+#% Monster Elemental Resistances",
+  "sample": "+55% Monster Elemental Resistances",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_additional_fire_resistance",
+  "text": "+#% Monster Fire Resistance",
+  "sample": "+30% Monster Fire Resistance",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_additional_lightning_resistance",
+  "text": "+#% Monster Lightning Resistance",
+  "sample": "+30% Monster Lightning Resistance",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_additional_physical_damage_reduction",
+  "text": "+#% Monster Physical Damage Reduction",
+  "sample": "+60% Monster Physical Damage Reduction",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_all_damage_can_poison",
+  "text": "All Damage from Monsters' Hits can Poison",
+  "sample": "All Damage from Monsters' Hits can Poison",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monster_all_damage_can_ignite_freeze_shock",
+  "text": "All Monster Damage can Ignite, Freeze and Shock",
+  "sample": "All Monster Damage can Ignite, Freeze and Shock",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_always_ignite",
+  "text": "All Monster Damage from Hits always Ignites",
+  "sample": "All Monster Damage from Hits always Ignites",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_contains_additional_packs_of_vaal_monsters",
+  "text": "Area contains # additional pack of Corrupted Vaal Monsters",
+  "sample": "Area contains 12 additional packs of Corrupted Vaal Monsters",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monster_debuff_time_passed_+%",
+  "text": "Debuffs on Monsters expire #% faster",
+  "sample": "Debuffs on Monsters expire 100% faster",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_penetrate_elemental_resistances_%",
+  "text": "Monster Damage Penetrates #% Elemental Resistances",
+  "sample": "Monster Damage Penetrates 15% Elemental Resistances",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_are_hexproof",
+  "text": "Monsters are Hexproof",
+  "sample": "Monsters are Hexproof",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_unaffected_by_curses",
+  "text": "Monsters are Unaffected by Curses",
+  "sample": "Monsters are Unaffected by Curses",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_cannot_be_leeched_from",
+  "text": "Monsters cannot be Leeched from",
+  "sample": "Monsters cannot be Leeched from",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_cannot_be_stunned",
+  "text": "Monsters cannot be Stunned",
+  "sample": "Monsters cannot be Stunned",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_cannot_be_taunted",
+  "text": "Monsters cannot be Taunted",
+  "sample": "Monsters cannot be Taunted",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_%_physical_damage_to_add_as_cold",
+  "text": "Monsters deal #% extra Physical Damage as Cold",
+  "sample": "Monsters deal 160% extra Physical Damage as Cold",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_%_physical_damage_to_add_as_fire",
+  "text": "Monsters deal #% extra Physical Damage as Fire",
+  "sample": "Monsters deal 160% extra Physical Damage as Fire",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_%_physical_damage_to_add_as_lightning",
+  "text": "Monsters deal #% extra Physical Damage as Lightning",
+  "sample": "Monsters deal 160% extra Physical Damage as Lightning",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_maximum_life_%_to_add_to_maximum_energy_shield",
+  "text": "Monsters gain #% of Maximum Life as Extra Maximum Energy Shield",
+  "sample": "Monsters gain 120% of Maximum Life as Extra Maximum Energy Shield",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_%_physical_damage_to_add_as_chaos",
+  "text": "Monsters gain #% of their Physical Damage as Extra Chaos Damage",
+  "sample": "Monsters gain 100% of their Physical Damage as Extra Chaos Damage",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_physical_damage_%_to_add_as_random_element",
+  "text": "Monsters gain #% of their Physical Damage as Extra Damage of a random Element",
+  "sample": "Monsters gain 200% of their Physical Damage as Extra Damage of a random Element",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_avoid_ailments_%",
+  "text": "Monsters have #% chance to Avoid Ailments",
+  "sample": "Monsters have 80% chance to Avoid Ailments",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_avoid_elemental_ailments_%",
+  "text": "Monsters have #% chance to Avoid Elemental Ailments",
+  "sample": "Monsters have 70% chance to Avoid Elemental Ailments",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_chance_to_blind_on_hit_%",
+  "text": "Monsters have #% chance to Blind on Hit",
+  "sample": "Monsters Blind on Hit",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_add_frenzy_charge_on_hit_%",
+  "text": "Monsters have #% chance to gain a Frenzy Charge on Hit",
+  "sample": "Monsters gain a Frenzy Charge on Hit",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_add_power_charge_on_hit_%",
+  "text": "Monsters have #% chance to gain a Power Charge on Hit",
+  "sample": "Monsters gain a Power Charge on Hit",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_add_endurance_charge_on_hit_%",
+  "text": "Monsters have #% chance to gain an Endurance Charge on Hit",
+  "sample": "Monsters gain an Endurance Charge on Hit",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_spells_chance_to_hinder_on_hit_%_chance",
+  "text": "Monsters have #% chance to Hinder on Hit with Spells",
+  "sample": "Monsters Hinder on Hit with Spells",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_withered_on_hit_for_2_seconds_%_chance",
+  "text": "Monsters have #% chance to inflict Withered for 2 seconds on Hit",
+  "sample": "Monsters Inflict Withered for 2 seconds on Hit",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_maim_on_hit_%_chance",
+  "text": "Monsters have #% chance to Maim on Hit with Attacks",
+  "sample": "Monsters Maim on Hit with Attacks",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_steal_charges",
+  "text": "Monsters have #% chance to steal Power, Frenzy and Endurance charges on Hit",
+  "sample": "Monsters steal Power, Frenzy and Endurance charges on Hit",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_accuracy_rating_+%",
+  "text": "Monsters have #% increased Accuracy Rating",
+  "sample": "Monsters have 50% increased Accuracy Rating",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_area_of_effect_+%",
+  "text": "Monsters have #% increased Area of Effect",
+  "sample": "Monsters have 100% increased Area of Effect",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_critical_strike_chance_+%",
+  "text": "Monsters have #% increased Critical Strike Chance",
+  "sample": "Monsters have 700% increased Critical Strike Chance",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_base_poison_duration_+%",
+  "text": "Monsters have #% increased Poison Duration",
+  "sample": "Monsters have 100% increased Poison Duration",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_avoid_poison_bleed_impale_%",
+  "text": "Monsters have a #% chance to avoid Poison, Impale, and Bleeding",
+  "sample": "Monsters have a 50% chance to avoid Poison, Impale, and Bleeding",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monster_chance_to_gain_endurance_charge_when_hit_%",
+  "text": "Monsters have a #% chance to gain an Endurance Charge when hit",
+  "sample": "Monsters gain an Endurance Charge when hit",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_%_chance_to_inflict_status_ailments",
+  "text": "Monsters have a #% chance to Ignite, Freeze and Shock on Hit",
+  "sample": "Monsters Ignite, Freeze and Shock on Hit",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monster_maximum_endurance_charges",
+  "text": "Monsters have {0:+d} to Maximum Endurance Charges",
+  "sample": "Monsters have +1 to Maximum Endurance Charges",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monster_maximum_frenzy_charges",
+  "text": "Monsters have {0:+d} to Maximum Frenzy Charges",
+  "sample": "Monsters have +1 to Maximum Frenzy Charges",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monster_maximum_power_charges",
+  "text": "Monsters have {0:+d} to Maximum Power Charges",
+  "sample": "Monsters have +1 to Maximum Power Charges",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_base_block_%",
+  "text": "Monsters have {0:+d}% Chance to Block Attack Damage",
+  "sample": "Monsters have +50% Chance to Block Attack Damage",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_base_spell_block_%",
+  "text": "Monsters have {0:+d}% Chance to Block Spell Damage",
+  "sample": "Monsters have +50% Chance to Block Spell Damage",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_spell_suppression_chance_%",
+  "text": "Monsters have {0:+d}% chance to Suppress Spell Damage",
+  "sample": "Monsters have +100% chance to Suppress Spell Damage",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monster_add_x_grasping_vines_on_hit",
+  "text": "Monsters inflict # Grasping Vine on Hit",
+  "sample": "Monsters inflict 2 Grasping Vines on Hit",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_poison_on_hit",
+  "text": "Monsters Poison on Hit",
+  "sample": "Monsters Poison on Hit",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_spell_damage_%_suppressed",
+  "text": "Monsters prevent {0:+d}% of Suppressed Spell Damage",
+  "sample": "Monsters prevent +15% of Suppressed Spell Damage",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_reflect_curses",
+  "text": "Monsters Reflect Hexes",
+  "sample": "Monsters Reflect Hexes",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_base_self_critical_strike_multiplier_-%",
+  "text": "Monsters take #% reduced Extra Damage from Critical Strikes",
+  "sample": "Monsters take 45% reduced Extra Damage from Critical Strikes",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monster_action_speed_cannot_be_reduced_below_base",
+  "text": "Monsters' Action Speed cannot be modified to below Base Value",
+  "sample": "Monsters' Action Speed cannot be modified to below Base Value",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_movement_speed_cannot_be_reduced_below_base",
+  "text": "Monsters' Action Speed cannot be modified to below Base Value Monsters' Movement Speed cannot be modified to below Base Value",
+  "sample": "Monsters' Action Speed cannot be modified to below Base Value Monsters' Movement Speed cannot be modified to below Base Value",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_chance_to_impale_%",
+  "text": "Monsters' Attacks have #% chance to Impale on Hit",
+  "sample": "Monsters' Attacks have 60% chance to Impale on Hit",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monster_movement_speed_cannot_be_reduced_below_base",
+  "text": "Monsters' Movement Speed cannot be modified to below Base Value",
+  "sample": "Monsters' Movement Speed cannot be modified to below Base Value",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monster_projectile_chain_from_terrain_chance_%",
+  "text": "Monsters' Projectiles have #% chance to be able to Chain when colliding with Terrain",
+  "sample": "Monsters' Projectiles can Chain when colliding with Terrain",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monster_skills_chain_X_additional_times",
+  "text": "Monsters' skills Chain # additional times",
+  "sample": "Monsters' skills Chain 3 additional times",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_rare_monster_num_additional_modifiers",
+  "text": "Rare Monsters each have # additional Modifier",
+  "sample": "Rare Monsters each have 2 additional Modifiers",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_rare_monster_volatile_on_death_%",
+  "text": "Rare Monsters have #% chance to have a Volatile Core",
+  "sample": "Rare Monsters have Volatile Cores",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_rare_monsters_elemental_thorns_for_x_damage",
+  "text": "Rare Monsters have Elemental Thorns reflecting # Elemental Damage",
+  "sample": "Rare Monsters have Elemental Thorns reflecting 2500 Elemental Damage",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_rare_monsters_physical_thorns_for_x_damage",
+  "text": "Rare Monsters have Physical Thorns reflecting # Physical Damage",
+  "sample": "Rare Monsters have Physical Thorns reflecting 1500 Physical Damage",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_rare_monsters_shaper_touched",
+  "text": "Rare monsters in area are Shaper-Touched",
+  "sample": "Rare monsters in area are Shaper-Touched",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_rare_monsters_have_final_gasp",
+  "text": "Rare monsters in area Temporarily Revive on death",
+  "sample": "Rare monsters in area Temporarily Revive on death",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_unique_monsters_have_X_shrine_effects",
+  "text": "Unique Monsters have a random Shrine Buff",
+  "sample": "Unique Monsters have a random Shrine Buff",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_monsters_critical_strike_multiplier_+",
+  "text": "{0:+d}% to Monster Critical Strike Multiplier",
+  "sample": "+75% to Monster Critical Strike Multiplier",
+  "category": "Monsters"
+ },
+ {
+  "key": "map_boss_damage_+%",
+  "text": "Unique Boss deals #% increased Damage",
+  "sample": "Unique Boss deals 50% increased Damage",
+  "category": "Map boss"
+ },
+ {
+  "key": "map_boss_area_of_effect_+%",
+  "text": "Unique Boss has #% increased Area of Effect",
+  "sample": "Unique Boss has 70% increased Area of Effect",
+  "category": "Map boss"
+ },
+ {
+  "key": "map_boss_attack_and_cast_speed_+%",
+  "text": "Unique Boss has #% increased Attack and Cast Speed",
+  "sample": "Unique Boss has 35% increased Attack and Cast Speed",
+  "category": "Map boss"
+ },
+ {
+  "key": "map_boss_maximum_life_+%",
+  "text": "Unique Boss has #% increased Life",
+  "sample": "Unique Boss has 35% increased Life",
+  "category": "Map boss"
+ },
+ {
+  "key": "map_boss_is_possessed",
+  "text": "Unique Bosses are Possessed",
+  "sample": "Unique Bosses are Possessed",
+  "category": "Map boss"
+ },
+ {
+  "key": "map_contains_buried_apex_sentinel",
+  "text": "Area contains a buried Apex Sentinel",
+  "sample": "Area contains a buried Apex Sentinel",
+  "category": "Area"
+ },
+ {
+  "key": "map_contains_buried_pandemonium_sentinel",
+  "text": "Area contains a buried Pandemonium Sentinel",
+  "sample": "Area contains a buried Pandemonium Sentinel",
+  "category": "Area"
+ },
+ {
+  "key": "map_contains_buried_stalker_sentinel",
+  "text": "Area contains a buried Stalker Sentinel",
+  "sample": "Area contains a buried Stalker Sentinel",
+  "category": "Area"
+ },
+ {
+  "key": "map_is_overrun_by_faridun",
+  "text": "Area contains a Mirage",
+  "sample": "Area contains a Mirage",
+  "category": "Area"
+ },
+ {
+  "key": "map_spawn_affliction_mirror",
+  "text": "Area contains a Mirror of Delirium",
+  "sample": "Area contains a Mirror of Delirium",
+  "category": "Area"
+ },
+ {
+  "key": "map_beyond_spawn_initiator_pale_faction",
+  "text": "Area contains an Evocator of Beidat",
+  "sample": "Area contains an Evocator of Beidat",
+  "category": "Area"
+ },
+ {
+  "key": "map_beyond_spawn_initiator_flesh_faction",
+  "text": "Area contains an Evocator of Ghorr",
+  "sample": "Area contains an Evocator of Ghorr",
+  "category": "Area"
+ },
+ {
+  "key": "map_beyond_spawn_initiator_demon_faction",
+  "text": "Area contains an Evocator of K'Tash",
+  "sample": "Area contains an Evocator of K'Tash",
+  "category": "Area"
+ },
+ {
+  "key": "map_uber_drowning_orb_ambush",
+  "text": "Area contains Drowning Orbs",
+  "sample": "Area contains Drowning Orbs",
+  "category": "Area"
+ },
+ {
+  "key": "map_contains_x_labyrinth_hazards",
+  "text": "Area contains Labyrinth Hazards",
+  "sample": "Area contains Labyrinth Hazards",
+  "category": "Area"
+ },
+ {
+  "key": "map_packs_are_totems",
+  "text": "Area contains many Totems",
+  "sample": "Area contains many Totems",
+  "category": "Area"
+ },
+ {
+  "key": "map_player_periodically_affected_by_random_marks",
+  "text": "Area contains patches of moving Marked Ground, inflicting random Marks",
+  "sample": "Area contains patches of moving Marked Ground, inflicting random Marks",
+  "category": "Area"
+ },
+ {
+  "key": "map_petrificiation_statue_ambush",
+  "text": "Area contains Petrification Statues",
+  "sample": "Area contains Petrification Statues",
+  "category": "Area"
+ },
+ {
+  "key": "map_exarch_traps",
+  "text": "Area contains Runes of the Searing Exarch",
+  "sample": "Area contains Runes of the Searing Exarch",
+  "category": "Area"
+ },
+ {
+  "key": "map_azmeri_league",
+  "text": "Area contains the Viridian Wildwood",
+  "sample": "Area contains the Viridian Wildwood",
+  "category": "Area"
+ },
+ {
+  "key": "map_spawn_two_bosses",
+  "text": "Area contains two Unique Bosses",
+  "sample": "Area contains two Unique Bosses",
+  "category": "Area"
+ },
+ {
+  "key": "map_packs_have_uber_tentacle_fiends",
+  "text": "Area contains Unstable Tentacle Fiends",
+  "sample": "Area contains Unstable Tentacle Fiends",
+  "category": "Area"
+ },
+ {
+  "key": "map_ground_orion_meteor",
+  "text": "Area has patches of Awakeners' Desolation",
+  "sample": "Area has patches of Awakeners' Desolation",
+  "category": "Area"
+ },
+ {
+  "key": "map_base_ground_fire_damage_to_deal_per_10_seconds",
+  "text": "Area has patches of Burning Ground",
+  "sample": "Area has patches of Burning Ground",
+  "category": "Area"
+ },
+ {
+  "key": "map_ground_ice_base_magnitude",
+  "text": "Area has patches of Chilled Ground",
+  "sample": "Area has patches of Chilled Ground",
+  "category": "Area"
+ },
+ {
+  "key": "map_ground_consecrated_life_regeneration_rate_per_minute_%",
+  "text": "Area has patches of Consecrated Ground",
+  "sample": "Area has patches of Consecrated Ground",
+  "category": "Area"
+ },
+ {
+  "key": "map_base_ground_desecration_damage_to_deal_per_minute",
+  "text": "Area has patches of desecrated ground",
+  "sample": "Area has patches of desecrated ground",
+  "category": "Area"
+ },
+ {
+  "key": "map_ground_lightning_base_magnitude",
+  "text": "Area has patches of Shocked Ground which increase Damage taken by #%",
+  "sample": "Area has patches of Shocked Ground which increase Damage taken by 50%",
+  "category": "Area"
+ },
+ {
+  "key": "display_area_contains_corrupting_tempest",
+  "text": "Area is affected by a Corrupting Tempest",
+  "sample": "Area is affected by a Corrupting Tempest",
+  "category": "Area"
+ },
+ {
+  "key": "map_packs_are_abomination_monsters",
+  "text": "Area is inhabited by Abominations",
+  "sample": "Area is inhabited by Abominations",
+  "category": "Area"
+ },
+ {
+  "key": "map_packs_are_animals",
+  "text": "Area is inhabited by Animals",
+  "sample": "Area is inhabited by Animals",
+  "category": "Area"
+ },
+ {
+  "key": "map_packs_are_kitava",
+  "text": "Area is inhabited by Cultists of Kitava",
+  "sample": "Area is inhabited by Cultists of Kitava",
+  "category": "Area"
+ },
+ {
+  "key": "map_packs_are_demons",
+  "text": "Area is inhabited by Demons",
+  "sample": "Area is inhabited by Demons",
+  "category": "Area"
+ },
+ {
+  "key": "map_packs_are_ghosts",
+  "text": "Area is inhabited by Ghosts",
+  "sample": "Area is inhabited by Ghosts",
+  "category": "Area"
+ },
+ {
+  "key": "map_packs_are_goatmen",
+  "text": "Area is inhabited by Goatmen",
+  "sample": "Area is inhabited by Goatmen",
+  "category": "Area"
+ },
+ {
+  "key": "map_packs_are_humanoids",
+  "text": "Area is inhabited by Humanoids",
+  "sample": "Area is inhabited by Humanoids",
+  "category": "Area"
+ },
+ {
+  "key": "map_packs_are_lunaris",
+  "text": "Area is inhabited by Lunaris fanatics",
+  "sample": "Area is inhabited by Lunaris fanatics",
+  "category": "Area"
+ },
+ {
+  "key": "map_packs_fire_projectiles",
+  "text": "Area is inhabited by ranged monsters",
+  "sample": "Area is inhabited by ranged monsters",
+  "category": "Area"
+ },
+ {
+  "key": "map_packs_are_sea_witches_and_spawn",
+  "text": "Area is inhabited by Sea Witches and their Spawn",
+  "sample": "Area is inhabited by Sea Witches and their Spawn",
+  "category": "Area"
+ },
+ {
+  "key": "map_packs_are_skeletons",
+  "text": "Area is inhabited by Skeletons",
+  "sample": "Area is inhabited by Skeletons",
+  "category": "Area"
+ },
+ {
+  "key": "map_packs_are_solaris",
+  "text": "Area is inhabited by Solaris fanatics",
+  "sample": "Area is inhabited by Solaris fanatics",
+  "category": "Area"
+ },
+ {
+  "key": "map_packs_are_undead_and_necromancers",
+  "text": "Area is inhabited by Undead",
+  "sample": "Area is inhabited by Undead",
+  "category": "Area"
+ },
+ {
+  "key": "map_player_buff_time_passed_+%_only_buff_category",
+  "text": "Buffs on Players expire #% faster",
+  "sample": "Buffs on Players expire 100% faster",
+  "category": "Area"
+ },
+ {
+  "key": "map_uber_map_additional_synthesis_boss",
+  "text": "Map Boss is accompanied by a Synthesis Boss",
+  "sample": "Map Boss is accompanied by a Synthesis Boss",
+  "category": "Area"
+ },
+ {
+  "key": "maven_fight_layout_override",
+  "text": "Maven releases all Bosses at once",
+  "sample": "Maven releases all Bosses at once",
+  "category": "Area"
+ },
+ {
+  "key": "map_beyond_rules",
+  "text": "Slaying Enemies close together can attract monsters from Beyond this realm",
+  "sample": "Slaying Enemies close together can attract monsters from Beyond this realm",
+  "category": "Area"
+ },
+ {
+  "key": "map_beyond_portal_chance_+%",
+  "text": "Slaying Enemies has a #% increased chance to spawn a Beyond Portal",
+  "sample": "Slaying Enemies has a 100% increased chance to spawn a Beyond Portal",
+  "category": "Area"
+ },
+ {
+  "key": "map_supporter_maven_follower",
+  "text": "The Maven interferes with Players",
+  "sample": "The Maven interferes with Players",
+  "category": "Area"
+ },
+ {
+  "key": "map_drop_scaling_+%",
+  "text": "#% increased Atlas Drops in this Area",
+  "sample": "25% increased Atlas Drops in this Area",
+  "category": "Rewards"
+ },
+ {
+  "key": "map_experience_gain_+%",
+  "text": "#% increased Experience gain",
+  "sample": "150% increased Experience gain",
+  "category": "Rewards"
+ },
+ {
+  "key": "map_number_of_magic_packs_+%",
+  "text": "#% increased Magic Monsters",
+  "sample": "30% increased Magic Monsters",
+  "category": "Rewards"
+ },
+ {
+  "key": "map_number_of_rare_packs_+%",
+  "text": "#% increased number of Rare Monsters",
+  "sample": "45% increased number of Rare Monsters",
+  "category": "Rewards"
+ },
+ {
+  "key": "map_pack_size_+%",
+  "text": "#% increased Pack size",
+  "sample": "60% increased Pack size",
+  "category": "Rewards"
+ },
+ {
+  "key": "map_item_drop_rarity_+%",
+  "text": "#% increased Rarity of Items found in this Area",
+  "sample": "56% increased Rarity of Items found in this Area",
+  "category": "Rewards"
+ },
+ {
+  "key": "map_additional_number_of_packs_to_choose",
+  "text": "Area has increased monster variety",
+  "sample": "Area has increased monster variety",
+  "category": "Rewards"
+ },
+ {
+  "key": "map_items_drop_corrupted_%",
+  "text": "Found Items have #% chance to drop Corrupted in Area",
+  "sample": "Found Items have 3% chance to drop Corrupted in Area",
+  "category": "Rewards"
+ },
+ {
+  "key": "map_monsters_additional_number_of_projecitles",
+  "text": "Monsters fire # additional Projectiles",
+  "sample": "Monsters fire 4 additional Projectiles",
+  "category": "Rewards"
+ },
+ {
+  "key": "map_vaal_vessel_drop_X_quality_23_gems",
+  "text": "Vaal Vessel contains an additional Corrupted Gem with 23% Quality",
+  "sample": "Vaal Vessel contains an additional Corrupted Gem with 23% Quality",
+  "category": "Rewards"
+ },
+ {
+  "key": "map_vaal_vessel_drop_x_single_implicit_corrupted_uniques",
+  "text": "Vaal Vessel contains an additional Corrupted Unique Item with an Implicit Modifier",
+  "sample": "Vaal Vessel contains 2 additional Corrupted Unique Items with an Implicit Modifier",
+  "category": "Rewards"
+ },
+ {
+  "key": "map_vaal_vessel_drop_x_double_implicit_corrupted_uniques",
+  "text": "Vaal Vessel contains an additional Corrupted Unique Item with two Implicit Modifiers",
+  "sample": "Vaal Vessel contains an additional Corrupted Unique Item with two Implicit Modifiers",
+  "category": "Rewards"
+ },
+ {
+  "key": "map_vaal_vessel_drop_X_divination_cards",
+  "text": "Vaal Vessel contains an additional Divination Card that give Corrupted Items",
+  "sample": "Vaal Vessel contains 3 additional Divination Cards that give Corrupted Items",
+  "category": "Rewards"
+ },
+ {
+  "key": "map_vaal_vessel_drop_X_levelled_vaal_gems",
+  "text": "Vaal Vessel contains an additional Level 20 Vaal Gem",
+  "sample": "Vaal Vessel contains an additional Level 20 Vaal Gem",
+  "category": "Rewards"
+ },
+ {
+  "key": "map_vaal_vessel_drop_X_level_21_gems",
+  "text": "Vaal Vessel contains an additional Level 21 Corrupted Gem",
+  "sample": "Vaal Vessel contains an additional Level 21 Corrupted Gem",
+  "category": "Rewards"
+ },
+ {
+  "key": "map_vaal_vessel_drop_X_maps_with_vaal_implicits",
+  "text": "Vaal Vessel contains an additional Map that is inhabited by the Vaal",
+  "sample": "Vaal Vessel contains 2 additional Maps that are inhabited by the Vaal",
+  "category": "Rewards"
+ },
+ {
+  "key": "map_vaal_vessel_drop_X_trialmaster_fragments",
+  "text": "Vaal Vessel contains an additional Ultimatum Aspect",
+  "sample": "Vaal Vessel contains an additional Ultimatum Aspect",
+  "category": "Rewards"
+ },
+ {
+  "key": "map_vaal_vessel_drop_X_vaal_gems",
+  "text": "Vaal Vessel contains an additional Vaal Gem",
+  "sample": "Vaal Vessel contains 2 additional Vaal Gems",
+  "category": "Rewards"
+ },
+ {
+  "key": "map_vaal_vessel_drop_X_vaal_orbs",
+  "text": "Vaal Vessel contains an additional Vaal Orb",
+  "sample": "Vaal Vessel contains 3 additional Vaal Orbs",
+  "category": "Rewards"
+ },
+ {
+  "key": "map_vaal_vessel_drop_X_vaal_temple_maps",
+  "text": "Vaal Vessel contains an additional Vaal Temple Map",
+  "sample": "Vaal Vessel contains an additional Vaal Temple Map",
+  "category": "Rewards"
+ },
+ {
+  "key": "map_currency_drop_chance_+%_final_from_uber_mod",
+  "text": "{}% more Currency found in Area",
+  "sample": "{}% more Currency found in Area",
+  "category": "Rewards"
+ },
+ {
+  "key": "map_map_item_drop_chance_+%_final_from_uber_mod",
+  "text": "{}% more Maps found in Area",
+  "sample": "{}% more Maps found in Area",
+  "category": "Rewards"
+ },
+ {
+  "key": "map_scarab_drop_chance_+%_final_from_uber_mod",
+  "text": "{}% more Threads found in Area",
+  "sample": "{}% more Threads found in Area",
+  "category": "Rewards"
+ }
+]

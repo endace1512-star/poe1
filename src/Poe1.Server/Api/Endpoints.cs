@@ -3,6 +3,7 @@ using Poe1.Infrastructure;
 using Poe1.Leveling;
 using Poe1.Poe;
 using Poe1.Pricing;
+using Poe1.Searches;
 using Poe1.Wealth;
 
 namespace Poe1.Api;
@@ -178,6 +179,17 @@ public static class Endpoints
         api.MapGet("/builds/characters", (BuildService b, CancellationToken ct) => Guard(async () => await b.CharactersAsync(ct)));
         api.MapGet("/builds/{id:long}/report", (long id, string? character, int? spec, int? itemSet, int? skillSet, bool? refresh, BuildService b, CancellationToken ct) =>
             Guard(async () => await b.ReportAsync(id, character, spec, itemSet, skillSet, refresh ?? false, ct)));
+
+        // ---- Regex (map search strings) ----
+        api.MapGet("/regex/map-mods", (MapModData d) => d.Mods());
+        api.MapPost("/regex/map", (MapRegexRequest req, MapModData d) => d.Build(req));
+        api.MapGet("/regex/presets", (RegexPresetStore s) => s.List());
+        api.MapPost("/regex/presets", (RegexPresetInput p, RegexPresetStore s) => Guard(() => Task.FromResult(new { id = s.Add(p) })));
+        api.MapPut("/regex/presets/{id:long}", (long id, RegexPresetInput p, RegexPresetStore s) => Guard(() => { s.Update(id, p); return Task.FromResult(new { id }); }));
+        api.MapDelete("/regex/presets/{id:long}", (long id, RegexPresetStore s) => { s.Delete(id); return Results.NoContent(); });
+        api.MapGet("/regex/data", (MapModsUpdater u) => u.Status());
+        api.MapPost("/regex/data/update", (MapModsUpdater u, CancellationToken ct) => Guard(async () => await u.UpdateAsync(ct)));
+        api.MapPost("/regex/data/reset", (MapModsUpdater u) => { u.Reset(); return Results.NoContent(); });
 
         // ---- Leveling ----
         api.MapGet("/leveling/state", (ClientLogWatcher w) => w.State);

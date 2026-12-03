@@ -20,6 +20,10 @@
 
   <ItemGroup>
     <None Include="Fixtures\**" CopyToOutputDirectory="PreserveNewest" />
+    <!-- The real bundled data, so tests check the regex builder against every map mod and gem name. -->
+    <None Include="..\..\web\public\regex-data\map-mods.json" Link="Fixtures\map-mods.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\web\public\leveling-data\json\gems.json" Link="Fixtures\gems.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\web\public\leveling-data\json\quests.json" Link="Fixtures\quests.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

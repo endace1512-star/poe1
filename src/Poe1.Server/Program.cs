@@ -7,6 +7,7 @@ using Poe1.Infrastructure;
 using Poe1.Leveling;
 using Poe1.Poe;
 using Poe1.Pricing;
+using Poe1.Searches;
 using Poe1.Wealth;
 
 var demo = args.Contains("--demo");
@@ -63,7 +64,8 @@ builder.Services.AddSingleton(sp => new PassiveTreeData(
     sp.GetRequiredService<AppPaths>(), sp.GetRequiredService<ILogger<PassiveTreeData>>()));
 builder.Services.AddSingleton(sp => new BuildService(
     sp.GetRequiredService<Database>(), sp.GetRequiredService<IHttpClientFactory>().CreateClient("web"),
-    sp.GetRequiredService<CharacterGearService>(), sp.GetRequiredService<PassiveTreeData>(), sp.GetRequiredService<DemoMode>()));
+    sp.GetRequiredService<CharacterGearService>(), sp.GetRequiredService<PassiveTreeData>(), sp.GetRequiredService<DemoMode>(),
+    sp.GetRequiredService<WebFiles>()));
 
 builder.Services.AddSingleton(sp =>
 {
@@ -81,6 +83,11 @@ builder.Services.AddSingleton(sp =>
 builder.Services.AddSingleton(sp => new LevelingDataUpdater(
     sp.GetRequiredService<IHttpClientFactory>().CreateClient("web"), sp.GetRequiredService<WebFiles>(),
     sp.GetRequiredService<EventHub>(), sp.GetRequiredService<ILogger<LevelingDataUpdater>>()));
+
+builder.Services.AddSingleton<MapModData>();
+builder.Services.AddSingleton<RegexPresetStore>();
+builder.Services.AddSingleton(sp => new MapModsUpdater(
+    sp.GetRequiredService<IHttpClientFactory>().CreateClient("web"), sp.GetRequiredService<WebFiles>(), sp.GetRequiredService<MapModData>()));
 
 builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase);
 

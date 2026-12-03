@@ -32,7 +32,8 @@ public sealed record CharacterView(string Name, int? Level, string? Class, strin
 
 public sealed record BuildReport(
     CharacterView Character, string BuildClass, string? BuildAscendancy, int BuildLevel,
-    StageInfo Stage, BuildSummary Summary, List<SlotReport> Slots, List<GemGroupReport> Gems, List<SlotReport> Jewels, TreeReport Tree);
+    StageInfo Stage, BuildSummary Summary, List<SlotReport> Slots, List<GemGroupReport> Gems, List<SlotReport> Jewels, TreeReport Tree,
+    List<string>? MissingGems = null, List<string>? MissingGemsRegex = null);
 
 /// <summary>Compares a PoB build with what a character has: which stage they are at and what is still missing.</summary>
 public static partial class BuildComparer

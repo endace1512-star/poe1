@@ -14,7 +14,7 @@ Không phải đăng nhập tài khoản vào trang web của bên thứ ba: POE
 | **Phiên farm** | Bắt đầu / kết thúc phiên, tính loot thu được, chaos/giờ, món đã dùng |
 | **Leveling** | Lộ trình Act 1–10 từng bước, **ảnh layout của từng khu vực**, tự chuyển bước khi bạn đổi khu vực (đọc `Client.txt`), nhập build Path of Building để biết gem nào lấy từ quest, gem nào mua ở NPC. Nút **Cập nhật dữ liệu leveling** tải lộ trình và layout mới nhất về khi sang league mới |
 | **So build** | Dán link pobb.in / pastebin / poe.ninja hoặc mã PoB: tool đoán bạn đang ở giai đoạn nào của build (theo cây passive và level), so từng món đồ, gem, jewel, cây passive với build; tick **Bỏ qua** cho món đã có đồ tương tự hoặc không mua/craft được |
-| Timeless, Flip, Regex | Sắp có (xem *Kế hoạch*) |
+| **Regex** | Chọn mod map muốn **tránh** / **cần có** và ngưỡng Quantity, Rarity, Pack size → tool tạo chuỗi tìm kiếm ngắn nhất (≤ 250 ký tự) để dán vào stash. Lưu **preset**, kể cả regex tự nhập. Danh sách mod cập nhật được mỗi league |
 
 Giá lấy từ [poe.ninja](https://poe.ninja): currency, fragment, div card, essence, thread/scarab, unique (theo số link),
 gem (theo level/quality/corrupt), base item (theo ilvl và influence), cluster jewel, map…
@@ -27,7 +27,7 @@ gem (theo level/quality/corrupt), base item (theo ilvl và influence), cluster j
   Tool chọn cây giống cây của bạn nhất; nếu không đọc được cây thì dựa vào level trong tên giai đoạn. Bạn chọn lại tay được, và có nút *Giai đoạn tiếp*.
 - **Đồ**: unique so theo tên; rare/magic so từng dòng mod (đủ / thấp hơn / thiếu) và tổng Life, kháng, thuộc tính; kèm số link.
   Nhẫn và flask được ghép cặp tự động dù bạn đeo khác ô.
-- **Gem**: có / level thấp / ở chỗ khác / thiếu, và có nằm chung một nhóm link không.
+- **Gem**: có / level thấp / ở chỗ khác / thiếu, và có nằm chung một nhóm link không. Kèm chuỗi tìm kiếm để **mua gem còn thiếu** ở NPC.
 - **Cây passive**: số điểm khớp, notable/keystone còn thiếu và điểm đang có mà build không lấy (cần respec). Tên node lấy từ dữ liệu cây chính thức của GGG.
 
 ## Cài và chạy (Windows)
@@ -48,7 +48,7 @@ Snapshot tự chạy mỗi 15 phút (đổi được). Dữ liệu và cài đ�
 | `poe1.db` | SQLite: snapshot, phiên farm, build đã nhập, món đã "bỏ qua" |
 | `prices\` | Cache giá poe.ninja |
 | `passive-tree.json` | Tên node cây passive (tải từ GGG, làm mới mỗi tuần) |
-| `web-override\` | Dữ liệu leveling đã cập nhật (xoá thư mục này = về bản đi kèm app) |
+| `web-override\` | Dữ liệu leveling và danh sách mod map đã cập nhật (xoá thư mục này = về bản đi kèm app) |
 
 ## Cách app chạy
 
@@ -100,18 +100,17 @@ web/                    React + Vite + TypeScript
 tests/Poe1.Tests/       xUnit
 ```
 
-## Kế hoạch
+## Ý tưởng để sau
 
-- **Regex** (kiểu poe.re): chuỗi tìm kiếm cho map mod, vendor, stash.
-- **Timeless jewel finder** chạy offline.
-- **Flip**: chênh lệch tỉ giá currency exchange.
-- Về sau: tích hợp Path of Building, price check kiểu Awakened PoE Trade, overlay trong game.
+- **Giảm đồ hoạ** (kiểu PoeRedux, chỉ phần tắt hiệu ứng / sương / bóng đổ): đã cân nhắc và tạm không làm.
+  Cách này sửa file game, trái điều khoản của GGG dù không có lợi thế khi chơi. Không cần API nào (chỉ sửa file trong máy).
 
 ## Ghi công
 
 - Lộ trình leveling và dữ liệu khu vực/quest/gem: [exile-leveling](https://github.com/HeartofPhos/exile-leveling) (MIT).
 - Ảnh layout khu vực: [Exile-UI](https://github.com/Lailloken/Exile-UI) (MIT).
 - Giá: [poe.ninja](https://poe.ninja).
+- Danh sách mod map (tab Regex): trích từ dữ liệu game bởi [PoeRedux](https://github.com/Gineticus/PoeRedux) (MIT).
 - Cách đọc build PoB: theo định dạng của [Path of Building Community](https://github.com/PathOfBuildingCommunity/PathOfBuilding) (MIT); build mẫu dùng trong test lấy từ repo này.
 - Tên node cây passive: [grindinggear/skilltree-export](https://github.com/grindinggear/skilltree-export) (tải lúc chạy).
 

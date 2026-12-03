@@ -297,3 +297,26 @@ tr.selected td { background: var(--gold-soft) !important; }
 .gem-row-head .status { margin-left: 0; }
 .gem-row-head .ignore-row { border: none; padding: 0; margin: 0; }
 .slot-card > .btn { align-self: flex-start; }
+
+/* ---------- regex ---------- */
+.regex-layout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(340px, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 1000px) { .regex-layout { grid-template-columns: 1fr; } }
+.regex-side { position: sticky; top: 12px; }
+.mod-group { margin-bottom: 10px; }
+.mod-group-title { font-weight: 600; padding: 8px 4px 4px; border-bottom: 1px solid var(--border); margin-bottom: 4px; }
+.mod-row { display: flex; align-items: center; gap: 6px; padding: 3px 6px; border-radius: 4px; border-left: 3px solid transparent; }
+.mod-row:hover { background: rgba(255, 255, 255, 0.025); }
+.mod-row.avoid { background: rgba(224, 96, 90, 0.08); border-left-color: var(--down); }
+.mod-row.want { background: rgba(92, 200, 122, 0.08); border-left-color: var(--up); }
+.mod-text { flex: 1; min-width: 0; font-size: 13px; }
+.mod-row .btn { padding: 2px 9px; font-size: 12px; }
+.btn.active-avoid { background: rgba(224, 96, 90, 0.18); border-color: #a04a46; color: #ffd0cc; }
+.btn.active-want { background: rgba(92, 200, 122, 0.16); border-color: #3f8a57; color: #c9f2d5; }
+.threshold-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.threshold-grid label { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-dim); }
+.threshold-grid input { width: 64px; }
+.copy-box { border: 1px solid var(--border-strong); border-radius: var(--radius); background: #0d0f13; }
+.copy-text { display: block; padding: 8px 10px; font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; word-break: break-all; color: #e6e1cf; min-height: 34px; }
+.copy-actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 6px 8px; border-top: 1px solid var(--border); }
+.preset-row { padding: 10px 0; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
+.preset-row:last-child { border-bottom: none; }

@@ -94,6 +94,15 @@ public sealed class Database
                 created_ts  TEXT    NOT NULL
             );
 
+            CREATE TABLE IF NOT EXISTS regex_presets (
+                id          INTEGER PRIMARY KEY AUTOINCREMENT,
+                name        TEXT    NOT NULL,
+                kind        TEXT    NOT NULL,
+                config      TEXT,
+                regex       TEXT    NOT NULL,
+                created_ts  TEXT    NOT NULL
+            );
+
             CREATE TABLE IF NOT EXISTS build_ignores (
                 build_id  INTEGER NOT NULL REFERENCES builds(id) ON DELETE CASCADE,
                 key       TEXT    NOT NULL,

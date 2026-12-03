@@ -3,6 +3,7 @@ import { api, type BuildReport, type Character, type GemGroupReport, type SavedB
 import { useServerEvent } from "../events";
 import { formatTime } from "../format";
 import { useToast } from "../components/Toast";
+import { CopyBox } from "../components/CopyBox";
 
 const STATUS: Record<string, { label: string; cls: string }> = {
   ok: { label: "Đạt", cls: "st-ok" },
@@ -279,6 +280,23 @@ export function BuildPage() {
           {report.gems.length > 0 && (
             <>
               <h3 className="section-title">Gem</h3>
+              {report.missingGemsRegex && report.missingGemsRegex.length > 0 && (
+                <div className="card">
+                  <div className="card-head">
+                    <h2>Gem cần mua ({report.missingGems?.length ?? 0})</h2>
+                    <span className="muted small">{report.missingGems?.join(", ")}</span>
+                  </div>
+                  <p className="faint small" style={{ margin: "0 0 8px" }}>
+                    Dán vào ô tìm kiếm ở cửa hàng NPC bán gem: gem còn thiếu sẽ sáng lên. Nhóm gem đã tick "Bỏ qua" không tính.
+                    {report.missingGemsRegex.length > 1 && " Danh sách dài hơn 250 ký tự nên được chia thành nhiều chuỗi."}
+                  </p>
+                  <div className="stack" style={{ gap: 8 }}>
+                    {report.missingGemsRegex.map((r) => (
+                      <CopyBox key={r} text={r} />
+                    ))}
+                  </div>
+                </div>
+              )}
               <div className="card">
                 {report.gems.filter(visible).map((g) => (
                   <GemRow key={g.key} group={g} onIgnore={setIgnore} />

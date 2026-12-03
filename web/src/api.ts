@@ -248,6 +248,47 @@ export interface BuildReport {
   gems: GemGroupReport[];
   jewels: SlotReport[];
   tree: { allocated: number; target: number; matched: number; missingNotables: string[]; missingOther: number; extraNotables: string[]; extraOther: number; url: string | null };
+  missingGems: string[] | null;
+  missingGemsRegex: string[] | null;
+}
+
+export interface MapMod {
+  key: string;
+  text: string;
+  sample: string;
+  category: string;
+}
+
+export interface MapRegexConfig {
+  avoid: string[];
+  want: string[];
+  wantAll: boolean;
+  minQuantity: number | null;
+  minRarity: number | null;
+  minPackSize: number | null;
+}
+
+export interface MapRegexResult {
+  regex: string;
+  length: number;
+  limit: number;
+  warnings: string[];
+}
+
+export interface RegexPreset {
+  id: number;
+  name: string;
+  kind: "map" | "custom";
+  config: string | null;
+  regex: string;
+  createdTs: string;
+}
+
+export interface RegexDataStatus {
+  current: { poeRedux: LevelingSourceVersion; generatedFrom: string | null; updatedAt: string | null };
+  modCount: number;
+  isUpdated: boolean;
+  lastError: string | null;
 }
 
 export interface LevelingSourceVersion {
@@ -319,6 +360,15 @@ export const api = {
   buildReport: (id: number, p: { character?: string; spec?: number; itemSet?: number; skillSet?: number; refresh?: boolean }) =>
     request<BuildReport>("GET", `/api/builds/${id}/report${qs({ ...p, refresh: p.refresh ? "true" : undefined })}`),
 
+  mapMods: () => request<MapMod[]>("GET", "/api/regex/map-mods"),
+  mapRegex: (c: MapRegexConfig) => request<MapRegexResult>("POST", "/api/regex/map", c),
+  regexPresets: () => request<RegexPreset[]>("GET", "/api/regex/presets"),
+  addRegexPreset: (p: { name: string; kind: string; config: string | null; regex: string }) => request<{ id: number }>("POST", "/api/regex/presets", p),
+  updateRegexPreset: (id: number, p: { name: string; kind: string; config: string | null; regex: string }) => request<{ id: number }>("PUT", `/api/regex/presets/${id}`, p),
+  deleteRegexPreset: (id: number) => request<void>("DELETE", `/api/regex/presets/${id}`),
+  regexDataStatus: () => request<RegexDataStatus>("GET", "/api/regex/data"),
+  updateRegexData: () => request<{ changed: boolean; message: string }>("POST", "/api/regex/data/update"),
+  resetRegexData: () => request<void>("POST", "/api/regex/data/reset"),
   levelingDataStatus: () => request<LevelingDataStatus>("GET", "/api/leveling/data"),
   updateLevelingData: () => request<{ changed: boolean; message: string }>("POST", "/api/leveling/data/update"),
   resetLevelingData: () => request<void>("POST", "/api/leveling/data/reset"),

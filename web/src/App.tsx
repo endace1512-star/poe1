@@ -9,7 +9,7 @@ import { ItemsPage } from "./pages/ItemsPage";
 import { AlertsPage } from "./pages/AlertsPage";
 import { FarmPage } from "./pages/FarmPage";
 import { SettingsPage } from "./pages/SettingsPage";
-import { ComingSoonPage } from "./pages/ComingSoonPage";
+import { RegexPage } from "./pages/RegexPage";
 import { LevelingPage } from "./leveling/LevelingPage";
 import { BuildPage } from "./pages/BuildPage";
 
@@ -21,9 +21,7 @@ const PAGES = [
   { id: "farm", label: "Phiên farm" },
   { id: "leveling", label: "Leveling" },
   { id: "build", label: "So build" },
-  { id: "timeless", label: "Timeless", soon: true },
-  { id: "flip", label: "Flip", soon: true },
-  { id: "regex", label: "Regex", soon: true },
+  { id: "regex", label: "Regex" },
   { id: "settings", label: "Cài đặt" },
 ] as const;
 
@@ -157,7 +155,6 @@ export function App() {
           <button key={p.id} className={page === p.id ? "active" : ""} onClick={() => go(p.id)}>
             {p.label}
             {p.id === "alerts" && alertCount > 0 && <span className="badge">{alertCount}</span>}
-            {"soon" in p && p.soon && <span className="badge soft">sắp có</span>}
           </button>
         ))}
       </nav>
@@ -178,7 +175,7 @@ export function App() {
         {page === "leveling" && <LevelingPage />}
         {page === "build" && <BuildPage />}
         {page === "settings" && <SettingsPage onSaved={setSettings} />}
-        {(page === "timeless" || page === "flip" || page === "regex") && <ComingSoonPage page={page} />}
+        {page === "regex" && <RegexPage />}
       </main>
     </>
   );
