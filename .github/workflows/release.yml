@@ -1,14 +1,21 @@
 name: Release
 
-# Push a tag like v0.1.0 to publish poe1.exe as a GitHub release,
-# or run manually to get the exe as a workflow artifact.
+# Publish a release on GitHub (Releases → Draft a new release → new tag v0.1.0) or push a tag like v0.1.0:
+# poe1.exe is built and attached to that release. Run manually to get the exe as a workflow artifact only.
 on:
+  release:
+    types: [published]
   push:
     tags: ["v*"]
   workflow_dispatch:
 
 permissions:
   contents: write
+
+# A release made in the web UI can fire both the release and the tag event: run them one after the other.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   windows:
@@ -43,4 +50,5 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ github.ref_name }}
           files: publish/poe1.exe
