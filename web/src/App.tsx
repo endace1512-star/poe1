@@ -24,7 +24,6 @@ const PAGES = [
   { id: "timeless", label: "Timeless", soon: true },
   { id: "flip", label: "Flip", soon: true },
   { id: "regex", label: "Regex", soon: true },
-  { id: "patch", label: "Patch game", soon: true },
   { id: "settings", label: "Cài đặt" },
 ] as const;
 
@@ -179,7 +178,7 @@ export function App() {
         {page === "leveling" && <LevelingPage />}
         {page === "build" && <BuildPage />}
         {page === "settings" && <SettingsPage onSaved={setSettings} />}
-        {(page === "timeless" || page === "flip" || page === "regex" || page === "patch") && <ComingSoonPage page={page} />}
+        {(page === "timeless" || page === "flip" || page === "regex") && <ComingSoonPage page={page} />}
       </main>
     </>
   );

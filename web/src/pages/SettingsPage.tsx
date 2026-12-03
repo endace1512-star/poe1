@@ -232,7 +232,7 @@ export function SettingsPage({ onSaved }: { onSaved: (s: Settings) => void }) {
       </div>
 
       <div className="card">
-        <h2>Leveling &amp; game</h2>
+        <h2>Leveling</h2>
         <div className="form-grid">
           <label htmlFor="log">Client.txt</label>
           <input
@@ -243,9 +243,6 @@ export function SettingsPage({ onSaved }: { onSaved: (s: Settings) => void }) {
             onChange={(e) => set("clientLogPath", e.target.value)}
           />
           <div className="hint">Dùng để biết bạn đang ở khu vực nào và tự chuyển bước trong Leveling.</div>
-          <label htmlFor="game">Thư mục game</label>
-          <input id="game" type="text" placeholder="C:\Program Files (x86)\Grinding Gear Games\Path of Exile" value={s.gamePath} onChange={(e) => set("gamePath", e.target.value)} />
-          <div className="hint">Dành cho Patch game (sắp có).</div>
         </div>
       </div>
 

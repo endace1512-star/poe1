@@ -134,7 +134,6 @@ export interface Settings {
   alertCompareHours: number;
   alertDesktopNotify: boolean;
   clientLogPath: string;
-  gamePath: string;
   dataDir: string;
 }
 

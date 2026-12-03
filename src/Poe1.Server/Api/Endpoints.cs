@@ -13,7 +13,7 @@ public sealed record SettingsDto(
     bool IncludeCharacters, List<string> SelectedCharacters,
     int PriceRefreshMinutes, int MinListingCount,
     double AlertMinChangePercent, double AlertMinHeldChaos, int AlertCompareHours, bool AlertDesktopNotify,
-    string ClientLogPath, string GamePath, string DataDir);
+    string ClientLogPath, string DataDir);
 
 /// <summary>All fields optional. SessionId: null keeps the stored one, "" clears it.</summary>
 public sealed record SettingsUpdate(
@@ -22,7 +22,7 @@ public sealed record SettingsUpdate(
     bool? IncludeCharacters, List<string>? SelectedCharacters,
     int? PriceRefreshMinutes, int? MinListingCount,
     double? AlertMinChangePercent, double? AlertMinHeldChaos, int? AlertCompareHours, bool? AlertDesktopNotify,
-    string? ClientLogPath, string? GamePath);
+    string? ClientLogPath);
 
 public sealed record FarmStartRequest(string? Name);
 public sealed record FarmUpdateRequest(string Name, string? Notes);
@@ -61,7 +61,6 @@ public static class Endpoints
                 if (u.AlertCompareHours is not null) s.AlertCompareHours = Math.Clamp(u.AlertCompareHours.Value, 1, 24 * 30);
                 if (u.AlertDesktopNotify is not null) s.AlertDesktopNotify = u.AlertDesktopNotify.Value;
                 if (u.ClientLogPath is not null) s.ClientLogPath = u.ClientLogPath.Trim();
-                if (u.GamePath is not null) s.GamePath = u.GamePath.Trim();
             });
             return ToDto(store.Current, paths);
         });
@@ -243,5 +242,5 @@ public static class Endpoints
         s.IncludeCharacters, s.SelectedCharacters,
         s.PriceRefreshMinutes, s.MinListingCount,
         s.AlertMinChangePercent, s.AlertMinHeldChaos, s.AlertCompareHours, s.AlertDesktopNotify,
-        s.ClientLogPath, s.GamePath, paths.DataDir);
+        s.ClientLogPath, paths.DataDir);
 }

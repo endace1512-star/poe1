@@ -40,9 +40,6 @@ public sealed class AppSettings
 
     // Leveling
     public string ClientLogPath { get; set; } = "";
-
-    // Game install (Patch game)
-    public string GamePath { get; set; } = "";
 }
 
 /// <summary>Loads and saves <see cref="AppSettings"/> as JSON next to the database.</summary>

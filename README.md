@@ -14,7 +14,7 @@ Không phải đăng nhập tài khoản vào trang web của bên thứ ba: POE
 | **Phiên farm** | Bắt đầu / kết thúc phiên, tính loot thu được, chaos/giờ, món đã dùng |
 | **Leveling** | Lộ trình Act 1–10 từng bước, **ảnh layout của từng khu vực**, tự chuyển bước khi bạn đổi khu vực (đọc `Client.txt`), nhập build Path of Building để biết gem nào lấy từ quest, gem nào mua ở NPC. Nút **Cập nhật dữ liệu leveling** tải lộ trình và layout mới nhất về khi sang league mới |
 | **So build** | Dán link pobb.in / pastebin / poe.ninja hoặc mã PoB: tool đoán bạn đang ở giai đoạn nào của build (theo cây passive và level), so từng món đồ, gem, jewel, cây passive với build; tick **Bỏ qua** cho món đã có đồ tương tự hoặc không mua/craft được |
-| Timeless, Flip, Regex, Patch game | Sắp có (xem *Kế hoạch*) |
+| Timeless, Flip, Regex | Sắp có (xem *Kế hoạch*) |
 
 Giá lấy từ [poe.ninja](https://poe.ninja): currency, fragment, div card, essence, thread/scarab, unique (theo số link),
 gem (theo level/quality/corrupt), base item (theo ilvl và influence), cluster jewel, map…
@@ -102,7 +102,6 @@ tests/Poe1.Tests/       xUnit
 
 ## Kế hoạch
 
-- **Patch game** (kiểu PoeRedux): tắt particle/fog/shadow/corpse, camera zoom, minimap, màu map mod; có sao lưu và khôi phục.
 - **Regex** (kiểu poe.re): chuỗi tìm kiếm cho map mod, vendor, stash.
 - **Timeless jewel finder** chạy offline.
 - **Flip**: chênh lệch tỉ giá currency exchange.

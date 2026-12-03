@@ -22,15 +22,6 @@ const PLANS: Record<string, { title: string; text: string; items: string[] }> = 
       "Lưu preset hay dùng",
     ],
   },
-  patch: {
-    title: "Patch game (kiểu PoeRedux)",
-    text: "Bật/tắt hiệu ứng để game mượt hơn bằng cách sửa file game, có sao lưu và khôi phục bản gốc.",
-    items: [
-      "Dựa trên PoeRedux (giấy phép MIT): tắt particle, fog, shadow, corpse, delirium fog…",
-      "Camera zoom, minimap mở sẵn, màu cho map mod nguy hiểm",
-      "Chỉ chạy trên Windows; luôn đóng game trước khi áp dụng",
-    ],
-  },
 };
 
 export function ComingSoonPage({ page }: { page: string }) {
