@@ -19,6 +19,9 @@ public sealed class PriceService
     }
 
     public PriceBook? Current => _book;
+
+    /// <summary>Raised after new prices were downloaded (not when the cached book is reused).</summary>
+    public event Action<PriceBook>? Refreshed;
     public string? LastError { get; private set; }
 
     /// <summary>Returns a price book for the configured league, refreshing it if it is older than the configured age.</summary>
@@ -40,6 +43,7 @@ public sealed class PriceService
             {
                 _book = await _ninja.FetchAsync(s.League, ct);
                 LastError = null;
+                Refreshed?.Invoke(_book);
                 _log.LogInformation("Prices for {League}: {Count} lines, divine = {Divine:F0}c", s.League, _book.Lines.Count, _book.DivineChaos);
             }
             catch (Exception e) when (e is not OperationCanceledException)

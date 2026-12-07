@@ -40,6 +40,9 @@ public sealed class AppSettings
 
     // Leveling
     public string ClientLogPath { get; set; } = "";
+
+    // Loot filter: the game's filter folder. Empty = Documents\My Games\Path of Exile.
+    public string FilterFolder { get; set; } = "";
 }
 
 /// <summary>Loads and saves <see cref="AppSettings"/> as JSON next to the database.</summary>

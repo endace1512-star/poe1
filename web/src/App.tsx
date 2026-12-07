@@ -10,6 +10,7 @@ import { AlertsPage } from "./pages/AlertsPage";
 import { FarmPage } from "./pages/FarmPage";
 import { SettingsPage } from "./pages/SettingsPage";
 import { RegexPage } from "./pages/RegexPage";
+import { LootFilterPage } from "./pages/LootFilterPage";
 import { LevelingPage } from "./leveling/LevelingPage";
 import { BuildPage } from "./pages/BuildPage";
 
@@ -22,6 +23,7 @@ const PAGES = [
   { id: "leveling", label: "Leveling" },
   { id: "build", label: "So build" },
   { id: "regex", label: "Regex" },
+  { id: "lootfilter", label: "Loot filter" },
   { id: "settings", label: "Cài đặt" },
 ] as const;
 
@@ -176,6 +178,7 @@ export function App() {
         {page === "build" && <BuildPage />}
         {page === "settings" && <SettingsPage onSaved={setSettings} />}
         {page === "regex" && <RegexPage />}
+        {page === "lootfilter" && <LootFilterPage />}
       </main>
     </>
   );

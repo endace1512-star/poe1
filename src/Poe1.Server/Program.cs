@@ -5,6 +5,7 @@ using Poe1.Api;
 using Poe1.Builds;
 using Poe1.Infrastructure;
 using Poe1.Leveling;
+using Poe1.LootFilters;
 using Poe1.Poe;
 using Poe1.Pricing;
 using Poe1.Searches;
@@ -84,6 +85,7 @@ builder.Services.AddSingleton(sp => new LevelingDataUpdater(
     sp.GetRequiredService<IHttpClientFactory>().CreateClient("web"), sp.GetRequiredService<WebFiles>(),
     sp.GetRequiredService<EventHub>(), sp.GetRequiredService<ILogger<LevelingDataUpdater>>()));
 
+builder.Services.AddSingleton<LootFilterService>();
 builder.Services.AddSingleton<MapModData>();
 builder.Services.AddSingleton<RegexPresetStore>();
 builder.Services.AddSingleton(sp => new MapModsUpdater(
@@ -92,6 +94,9 @@ builder.Services.AddSingleton(sp => new MapModsUpdater(
 builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase);
 
 var app = builder.Build();
+
+// Created now so it hears price refreshes (auto-regenerating the loot filter).
+app.Services.GetRequiredService<LootFilterService>();
 
 if (demo) DemoSeeder.Seed(app.Services.GetRequiredService<SnapshotRepository>(), settingsStore.Current.League);
 

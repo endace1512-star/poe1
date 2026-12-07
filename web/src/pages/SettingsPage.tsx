@@ -232,7 +232,7 @@ export function SettingsPage({ onSaved }: { onSaved: (s: Settings) => void }) {
       </div>
 
       <div className="card">
-        <h2>Leveling</h2>
+        <h2>Thư mục game</h2>
         <div className="form-grid">
           <label htmlFor="log">Client.txt</label>
           <input
@@ -243,6 +243,15 @@ export function SettingsPage({ onSaved }: { onSaved: (s: Settings) => void }) {
             onChange={(e) => set("clientLogPath", e.target.value)}
           />
           <div className="hint">Dùng để biết bạn đang ở khu vực nào và tự chuyển bước trong Leveling.</div>
+          <label htmlFor="filters">Thư mục loot filter</label>
+          <input
+            id="filters"
+            type="text"
+            placeholder="Để trống: Documents\My Games\Path of Exile"
+            value={s.filterFolder}
+            onChange={(e) => set("filterFolder", e.target.value)}
+          />
+          <div className="hint">Nơi game đọc file .filter. Chỉ cần đổi nếu thư mục Documents của bạn nằm chỗ khác.</div>
         </div>
       </div>
 

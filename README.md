@@ -14,6 +14,7 @@ Không phải đăng nhập tài khoản vào trang web của bên thứ ba: POE
 | **Phiên farm** | Bắt đầu / kết thúc phiên, tính loot thu được, chaos/giờ, món đã dùng |
 | **Leveling** | Lộ trình Act 1–10 từng bước, **ảnh layout của từng khu vực**, tự chuyển bước khi bạn đổi khu vực (đọc `Client.txt`), nhập build Path of Building để biết gem nào lấy từ quest, gem nào mua ở NPC. Nút **Cập nhật dữ liệu leveling** tải lộ trình và layout mới nhất về khi sang league mới |
 | **So build** | Dán link pobb.in / pastebin / poe.ninja hoặc mã PoB: tool đoán bạn đang ở giai đoạn nào của build (theo cây passive và level), so từng món đồ, gem, jewel, cây passive với build; tick **Bỏ qua** cho món đã có đồ tương tự hoặc không mua/craft được |
+| **Loot filter** | Lấy filter bạn đang dùng (follow trên trang chủ PoE, file trong thư mục game, hoặc file tải về) và tạo bản riêng: **giữ nguyên layout và màu**, đổi âm thanh (âm có sẵn 1–16, file .mp3 riêng, hoặc tắt), **ẩn món dưới X chaos** theo giá poe.ninja; tự tạo lại khi giá cập nhật nếu muốn |
 | **Regex** | Chọn mod map muốn **tránh** / **cần có** và ngưỡng Quantity, Rarity, Pack size → tool tạo chuỗi tìm kiếm ngắn nhất (≤ 250 ký tự) để dán vào stash. Lưu **preset**, kể cả regex tự nhập. Danh sách mod cập nhật được mỗi league |
 
 Giá lấy từ [poe.ninja](https://poe.ninja): currency, fragment, div card, essence, thread/scarab, unique (theo số link),
@@ -48,6 +49,7 @@ Snapshot tự chạy mỗi 15 phút (đổi được). Dữ liệu và cài đ�
 | `poe1.db` | SQLite: snapshot, phiên farm, build đã nhập, món đã "bỏ qua" |
 | `prices\` | Cache giá poe.ninja |
 | `passive-tree.json` | Tên node cây passive (tải từ GGG, làm mới mỗi tuần) |
+| `loot-filter.json`, `filters\` | Cài đặt tab Loot filter, filter bạn tải lên tool |
 | `web-override\` | Dữ liệu leveling và danh sách mod map đã cập nhật (xoá thư mục này = về bản đi kèm app) |
 
 ## Cách app chạy

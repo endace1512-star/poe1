@@ -1,6 +1,7 @@
 using Poe1.Builds;
 using Poe1.Infrastructure;
 using Poe1.Leveling;
+using Poe1.LootFilters;
 using Poe1.Poe;
 using Poe1.Pricing;
 using Poe1.Searches;
@@ -14,7 +15,7 @@ public sealed record SettingsDto(
     bool IncludeCharacters, List<string> SelectedCharacters,
     int PriceRefreshMinutes, int MinListingCount,
     double AlertMinChangePercent, double AlertMinHeldChaos, int AlertCompareHours, bool AlertDesktopNotify,
-    string ClientLogPath, string DataDir);
+    string ClientLogPath, string FilterFolder, string DataDir);
 
 /// <summary>All fields optional. SessionId: null keeps the stored one, "" clears it.</summary>
 public sealed record SettingsUpdate(
@@ -23,12 +24,13 @@ public sealed record SettingsUpdate(
     bool? IncludeCharacters, List<string>? SelectedCharacters,
     int? PriceRefreshMinutes, int? MinListingCount,
     double? AlertMinChangePercent, double? AlertMinHeldChaos, int? AlertCompareHours, bool? AlertDesktopNotify,
-    string? ClientLogPath);
+    string? ClientLogPath, string? FilterFolder);
 
 public sealed record FarmStartRequest(string? Name);
 public sealed record FarmUpdateRequest(string Name, string? Notes);
 public sealed record SimulateAreaRequest(string AreaId, int? Level);
 public sealed record BuildImportRequest(string Input);
+public sealed record FilterUploadRequest(string Name, string Text);
 public sealed record BuildUpdateRequest(string? Name, string? Character);
 public sealed record BuildIgnoreRequest(string Key, string? Reason);
 
@@ -62,6 +64,7 @@ public static class Endpoints
                 if (u.AlertCompareHours is not null) s.AlertCompareHours = Math.Clamp(u.AlertCompareHours.Value, 1, 24 * 30);
                 if (u.AlertDesktopNotify is not null) s.AlertDesktopNotify = u.AlertDesktopNotify.Value;
                 if (u.ClientLogPath is not null) s.ClientLogPath = u.ClientLogPath.Trim();
+                if (u.FilterFolder is not null) s.FilterFolder = u.FilterFolder.Trim();
             });
             return ToDto(store.Current, paths);
         });
@@ -191,6 +194,26 @@ public static class Endpoints
         api.MapPost("/regex/data/update", (MapModsUpdater u, CancellationToken ct) => Guard(async () => await u.UpdateAsync(ct)));
         api.MapPost("/regex/data/reset", (MapModsUpdater u) => { u.Reset(); return Results.NoContent(); });
 
+        // ---- Loot filter ----
+        api.MapGet("/lootfilter", (LootFilterService f, CancellationToken ct) => Guard(async () => await f.StateAsync(ct)));
+        api.MapPut("/lootfilter/config", (LootFilterConfig c, LootFilterService f) => { f.SaveConfig(c); return Results.NoContent(); });
+        api.MapPost("/lootfilter/upload", (FilterUploadRequest req, LootFilterService f) => Guard(() => Task.FromResult(f.Upload(req.Name, req.Text))));
+        api.MapPost("/lootfilter/generate", (LootFilterConfig? c, LootFilterService f, CancellationToken ct) => Guard(async () =>
+        {
+            var r = await f.GenerateAsync(c, write: true, ct);
+            return new { r.Path, r.Written, r.HiddenItems, r.SoundLines };
+        }));
+        // The finished filter as a download, for when the game's folder isn't on this computer.
+        api.MapGet("/lootfilter/download", async (LootFilterService f, CancellationToken ct) =>
+        {
+            try
+            {
+                var r = await f.GenerateAsync(null, write: false, ct);
+                return Results.File(System.Text.Encoding.UTF8.GetBytes(r.Text), "text/plain", Path.GetFileName(r.Path));
+            }
+            catch (InvalidOperationException e) { return Results.Json(new { error = e.Message }, statusCode: 409); }
+        });
+
         // ---- Leveling ----
         api.MapGet("/leveling/state", (ClientLogWatcher w) => w.State);
         api.MapGet("/leveling/data", (LevelingDataUpdater u) => u.Status());
@@ -254,5 +277,5 @@ public static class Endpoints
         s.IncludeCharacters, s.SelectedCharacters,
         s.PriceRefreshMinutes, s.MinListingCount,
         s.AlertMinChangePercent, s.AlertMinHeldChaos, s.AlertCompareHours, s.AlertDesktopNotify,
-        s.ClientLogPath, paths.DataDir);
+        s.ClientLogPath, s.FilterFolder, paths.DataDir);
 }

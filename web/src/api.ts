@@ -134,6 +134,7 @@ export interface Settings {
   alertCompareHours: number;
   alertDesktopNotify: boolean;
   clientLogPath: string;
+  filterFolder: string;
   dataDir: string;
 }
 
@@ -304,6 +305,49 @@ export interface LevelingDataStatus {
   lastError: string | null;
 }
 
+export interface SoundReplacement {
+  key: string;
+  with: string;
+}
+
+export interface LootFilterConfig {
+  source: string | null;
+  outputName: string;
+  hideCheap: boolean;
+  minChaos: number;
+  categories: string[];
+  hideCheapUniques: boolean;
+  keepStacksOf: number;
+  alwaysShow: string[];
+  sounds: SoundReplacement[];
+  autoRegenerate: boolean;
+}
+
+export interface FilterSource {
+  path: string;
+  name: string;
+  kind: "online" | "local" | "upload";
+  size: number;
+  modified: string;
+}
+
+export interface LootFilterState {
+  folder: string | null;
+  folderExists: boolean;
+  sources: FilterSource[];
+  config: LootFilterConfig;
+  source: FilterSource | null;
+  blocks: number;
+  sounds: { key: string; label: string; blocks: number; examples: string[] }[];
+  soundFiles: string[];
+  hidden: { category: string; label: string; count: number; examples: string[] }[];
+  pricesAt: string | null;
+  league: string;
+  outputPath: string;
+  lastGenerated: string | null;
+  error: string | null;
+}
+
 export class ApiError extends Error {}
 
 async function request<T>(method: string, url: string, body?: unknown): Promise<T> {
@@ -369,6 +413,11 @@ export const api = {
   regexDataStatus: () => request<RegexDataStatus>("GET", "/api/regex/data"),
   updateRegexData: () => request<{ changed: boolean; message: string }>("POST", "/api/regex/data/update"),
   resetRegexData: () => request<void>("POST", "/api/regex/data/reset"),
+  lootFilter: () => request<LootFilterState>("GET", "/api/lootfilter"),
+  saveLootFilterConfig: (c: LootFilterConfig) => request<void>("PUT", "/api/lootfilter/config", c),
+  uploadLootFilter: (name: string, text: string) => request<FilterSource>("POST", "/api/lootfilter/upload", { name, text }),
+  generateLootFilter: (c: LootFilterConfig) =>
+    request<{ path: string; written: boolean; hiddenItems: number; soundLines: number }>("POST", "/api/lootfilter/generate", c),
   levelingDataStatus: () => request<LevelingDataStatus>("GET", "/api/leveling/data"),
   updateLevelingData: () => request<{ changed: boolean; message: string }>("POST", "/api/leveling/data/update"),
   resetLevelingData: () => request<void>("POST", "/api/leveling/data/reset"),
